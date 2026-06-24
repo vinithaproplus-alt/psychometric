@@ -1,0 +1,206 @@
+		<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+								<i class="icon-angle-right"></i>
+							</li>
+							<li><a href="#"><?php echo ucfirst(str_replace('_',' ',$module_name)); ?></a></li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN SAMPLE FORM PORTLET-->   
+						<div class="portlet box blue">
+							<div class="portlet-title">
+								<div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+								<div class="tools">
+									<a href="javascript:;" class="collapse"></a>
+									<a href="javascript:;" class="reload"></a>
+									<a href="javascript:;" class="remove"></a>
+								</div>
+							</div>
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form action="#" class="form-horizontal">
+								<? $project_title=main::project_title($pval['project_id']); ?>
+								<?php  if($project_title!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Category</b></label>
+										<div class="controls">
+											<?=$project_title[0][camp_title];?>                       
+										</div>
+									</div>
+									<? } ?>
+								
+                                    
+                                    <?php if($pval['user_id']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>User Name</b></label>
+										<div class="controls">
+											<?=$pval['user_id']?>                       
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['reward_title']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Reward Title</b></label>
+										<div class="controls">
+											<?=$pval['reward_title']?>                       
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['reward_type']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Reward Type</b></label>
+										<div class="controls">
+											<?=$pval['reward_type']?>                       
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['reward_amount']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Reward Amount</b></label>
+										<div class="controls">
+											<?=$pval['reward_amount']?>                       
+										</div>
+									</div>
+									<? } ?>
+									
+									 <?php if($pval['image']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Image</b></label>
+										<div class="controls">
+										<img src="../upload_files/reward_image/<?=$pval[image];?>" width="500" />
+                                        
+										</div>
+									</div>
+									<? } ?>
+									
+									
+									<?php if($pval['reward_description']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Description</b></label>
+										<div class="controls">
+										<?=$pval['reward_description']?>
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['reward_limit']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Limit</b></label>
+										<div class="controls">
+										<?=$pval['reward_limit']?>
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['reward_qty']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Quantity</b></label>
+										<div class="controls">
+                                        <?=$pval['reward_qty']?>
+											<!--<?=$pval['date']?>-->                    
+										</div>
+									</div>
+									<? } ?>
+                                    
+                                    <?php if($pval['reward_option_name']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Option Name</b></label>
+										<div class="controls">
+                                        <?=$pval['reward_option_name']?>
+											<!--<?=$pval['date']?>-->                    
+										</div>
+									</div>
+									<? } ?>
+                                    
+                                    <?php if($pval['reward_option']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Reward Option</b></label>
+										<div class="controls">
+                                        <?=$pval['reward_option']?>
+										</div>
+									</div>
+									<? } ?>
+                                    
+                                    <?php if($pval['reward_month']!='' || $pval['reward_year']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Est Delivery Time*</b></label>
+										<div class="controls">
+										 <?=$pval['reward_month']?>   <?=$pval['reward_year']?>
+                                        
+										</div>
+									</div>
+									<? } ?>
+									
+									
+									 <?php if($pval['reward_shipping']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Shipping</b></label>
+										<div class="controls">
+										 <?=$pval['reward_shipping']?>
+                                        
+										</div>
+									</div>
+									<? } ?>
+									
+									 <?php if($pval['other_work']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Some of Other Work</b></label>
+										<div class="controls">
+										 <?=$pval['other_work']?>
+                                        
+										</div>
+									</div>
+									<? } ?>
+									
+									
+									
+									
+																		
+									<div class="form-actions" style="padding-left:290px;">
+										<button type="button" onclick="window.location='rewards.php'" class="btn green"><i class="icon-long-arrow-left"></i> Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->  
+							</div>
+						</div>
+						<!-- END SAMPLE FORM PORTLET-->
+					</div>
+				</div>
+				
+					
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->

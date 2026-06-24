@@ -1,0 +1,237 @@
+<?php
+$curl = curl_init();
+curl_setopt_array($curl, array(
+ CURLOPT_URL => "http://api.onlinepsychometrictest.com/test_list",
+ CURLOPT_RETURNTRANSFER => true,
+ CURLOPT_ENCODING => "",
+ CURLOPT_MAXREDIRS => 10,
+ CURLOPT_TIMEOUT => 30,
+ CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+ CURLOPT_CUSTOMREQUEST => "POST",
+ CURLOPT_POSTFIELDS =>
+"secretCode=107b4d42ab435980e40d22bdd1e175a1",
+ CURLOPT_HTTPHEADER => array(
+ "cache-control: no-cache",
+ "content-type: application/x-www-form-urlencoded",
+ "postman-token: 6685a8ee-c678-4609-c478-4ed40d25d996"
+ ),
+));
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+
+$api_data = json_decode($response,true);
+?>
+<script>
+function codeAddress(id) 
+{ 
+	popupWindow = window.open('template_preview.php?id='+id,'name',"directories=no, status=no, menubar=no, scrollbars=yes, resizable=no,width=600, height=400,top=200,left=550");
+    popupWindow.focus();
+}
+</script>
+
+
+<!-- BEGIN CONTAINER -->
+		<div id="content_div">
+		<!-- BEGIN PAGE -->
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->        
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					
+					<div class="span12">
+						<!-- BEGIN EXAMPLE TABLE PORTLET-->
+						
+						<div class="portlet box blue">
+							<div class="portlet-title">
+								<div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+								<div class="tools">
+									<a href="javascript:;" class="collapse"></a>
+									<a href="javascript:;" class="reload"></a>
+									<a href="javascript:;" class="remove"></a>
+								</div>
+							</div>								
+									
+							<div class="portlet-body">
+															
+							<div class="portlet-body">
+								<div class="table-toolbar">
+								</div>
+                                
+								<form method="get">
+								<table width="80%" align="center">
+									<tr>
+								      <td colspan="2"><input placeholder="Enter Name or Email" type="text" name="search_term" class="span15 m-wrap" value="<?=$_GET['search_term']?>" style="margin-top: 15px;" /></td>
+								      
+								      <td>
+								      	<select name="test_code" id="test_code" class="span15 m-wrap" style="margin-top: 15px;">
+												<option value="">Select test</option>
+
+												<?php
+								                for($i=0;$i<count($api_data['message']);$i++){ ?>
+												<option <?php if($_GET['test_code']==$api_data['message'][$i]['test_code']) { echo "selected"; } ?> value="<?=$api_data['message'][$i]['test_code'];?>"><?php echo $api_data['message'][$i]['test_name'];?></option>
+												<?php } ?>
+											
+										</select>
+									</td>
+								      <td>
+								      		<select name="approve_all" id="approve_all" style="margin-top: 15px;" class="span15 m-wrap">
+												<option value="" >Select Status</option>
+												<option value="1" <?php if(isset($_GET['approve_all']) && $_GET['approve_all']==1) { echo "selected"; } ?>>Approved</option>
+												<option value="0" <?php if(isset($_GET['approve_all']) && $_GET['approve_all']==0 && $_GET['approve_all']!='') { echo "selected"; } ?>>Blocked</option>
+											</select></td>
+											<td align="right" style="border:none;"><input class="btn blue" type="submit" value="Search"></td>
+									  <td align="right" style="border:none;"><input class="btn" type="button" value="Cancel" onclick="window.location='ins_report_list_psyco.php'"></td>
+								  </tr>
+								</table>
+								</form>
+								
+                                 <div class="table_responsive">
+								<table class="table table-striped table-hover table-bordered" id="sample_editable_1">
+									<thead>
+										<tr>
+											<th>S.No</th>
+											<th>Name</th>										
+											<th>Email</th>										
+											<th>Test Code</th>
+											<th>Status</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+									
+						<?php
+
+						//$link_details=main::Listview();
+
+						foreach ($data as $key1 => $item1) {
+
+							$user_details=main::user_details($item1['user_id']);
+						   $test_details=main::test_details($item1['test_id']);
+						   $report_id=main::get_report_id($item1['test_code']);
+						
+						if($item1['test_code']!="CP1" && $item1['test_code']!="CD" && $item1['test_code']!="CO" && $item1['test_code']!="AP" && $item1['test_code']!="IP" && $item1['test_code']!="IN" && $item1['test_code']!="EGO" && $item1['test_code']!="LP" && $item1['test_code']!="INJ" && $item1['test_code']!="DR" && $item1['test_code']!="KLS" && $item1['test_code']!="HM" && $item1['test_code']!="MII" && $item1['test_code']!="VAK" && $item1['test_code']!="VAK-ADULT") {  ?>
+
+						<tr >
+											<td><?php echo $seriol_no++; ?></td>
+											<td><?php echo ucfirst($user_details[0][first_name]). ' ' .ucfirst($user_details[0][last_name]);  ?></td>
+											<td><?php echo $user_details[0]['email']; ?></td>
+											<td><?=$item1['test_code']?></td>
+											<td class="center">
+											<div id="status_div<?php echo $item1['id']; ?>"> 
+							
+							<?php if($item1['test_status']==1 ) { ?>
+							<a href="ins_report_list_psyco.php?val=0&type=change_test_status&testcode=<?=$item1['test_code']?>&userid=<?=$user_details[0]['id']?>" style="text-decoration:none;" ><span class="label label-success"><b>Approved</b></span></a>
+							<?php } else { ?>
+							<a href="ins_report_list_psyco.php?val=1&type=change_test_status&testcode=<?=$item1['test_code']?>&userid=<?=$user_details[0]['id']?>" style="text-decoration:none;" ><span class="label label-inverse">Blocked</span></a>
+							<?php } ?></div>
+										
+							<td>
+
+							<?php
+
+
+$curl = curl_init();
+ curl_setopt_array($curl, array(
+ CURLOPT_URL => "http://api.onlinepsychometrictest.com/test_status",
+ CURLOPT_RETURNTRANSFER => true,
+ CURLOPT_ENCODING => "",
+ CURLOPT_MAXREDIRS => 10,
+ CURLOPT_TIMEOUT => 30,
+ CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+ CURLOPT_CUSTOMREQUEST => "POST",
+ CURLOPT_POSTFIELDS =>
+"secretCode=107b4d42ab435980e40d22bdd1e175a1&inviteCode=".$item1['invite_code']."",
+ CURLOPT_HTTPHEADER => array(
+ "cache-control: no-cache",
+ "content-type: application/x-www-form-urlencoded",
+ "postman-token: 6685a8ee-c678-4609-c478-4ed40d25d996"
+ ),
+));
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+
+
+$api_data_res = json_decode($response,true);
+
+
+if($api_data_res['response']=="TEST_COMPLETED") {
+?>
+									<a href="ins_report_list_psyco.php?testcode=<?=$item1['test_code'];?>&invitecode=<?=$item1['invite_code'];?>&type=download&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][email];?>&rid=<?=$report_id?>" class="btn purple" ><i class="icon-download"></i> Download</a>
+									
+<?php } else { ?>
+
+<a href="#" class="btn red" > Not Completed</a>
+<?php } ?> 
+
+										
+							</td>
+								</tr>
+											
+											
+								</tr>
+
+
+						<?php } }; ?>	
+										
+							
+																	
+									</tbody>
+								</table>
+								</div>
+                              <br />
+								
+						<?php
+								if(count($data) > 0) { ?>
+									<div class="box-header well" style="padding:10px;">
+									<table width="100%">
+									<tr>
+									<td>&nbsp;</td>
+									<td><?php if(count($data) > 0) { include ADMIN_LAYOUT_PATH . 'common/paging.html'; } ?></td>
+									</tr>
+									</table>			
+									
+									</div>
+						<?php } ?>			
+															
+							</div>
+						</div>
+						<!-- END EXAMPLE TABLE PORTLET-->
+					</div>
+				</div>
+				</div>
+				<!-- END PAGE CONTENT -->
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->
+	</div>
+	<!-- END CONTAINER -->
+
+	

@@ -1,0 +1,409 @@
+<!--<script type="text/javascript" src="assets/plugins/ckeditor/ckeditor.js"></script>-->	
+ <script src="//cdn.ckeditor.com/4.5.9/full/ckeditor.js"></script>	
+<!-- BEGIN PAGE -->  
+  <div class="page-content">
+      <!-- BEGIN PAGE CONTAINER-->
+      <div class="container-fluid">
+          <!-- BEGIN PAGE HEADER-->   
+          <div class="row-fluid">
+              <div class="span12">
+                  <!-- BEGIN STYLE CUSTOMIZER -->
+                  <?php include("includes/theme.php"); ?>
+                  <!-- END BEGIN STYLE CUSTOMIZER -->  
+                  <!-- BEGIN PAGE TITLE & BREADCRUMB-->
+                  <h3 class="page-title">
+                      <?=$page_title?>
+                  </h3>
+                  <ul class="breadcrumb">
+                      <li>
+                          <i class="icon-home"></i>
+                          <a href="index.php">Home</a> 
+                          <i class="icon-angle-right"></i>
+                      </li>
+                      <li>
+                          <a href="#"><?=$page_title?></a>
+                          <i class="icon-angle-right"></i>
+                      </li>
+                      <li><a href="#"><?php echo ucfirst(str_replace('_',' ',$module_name)); ?></a></li>
+                  </ul>
+                  <!-- END PAGE TITLE & BREADCRUMB-->
+              </div>
+          </div>
+          <!-- END PAGE HEADER-->
+          <!-- BEGIN PAGE CONTENT-->
+          <div class="row-fluid">
+              <div class="span12">
+                  <!-- BEGIN SAMPLE FORM PORTLET-->   
+                  <div class="portlet box blue">
+                      <div class="portlet-title">
+                          <div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+                          <div class="tools">
+                              <a href="javascript:;" class="collapse"></a>
+                              <a href="javascript:;" class="reload"></a>
+                              <a href="javascript:;" class="remove"></a>
+                          </div>
+                      </div>
+                      <div class="portlet-body form">
+                          <!-- BEGIN FORM-->
+                          <form action="cms.php?type=update&page=<?=$_GET[page]?>" class="form-horizontal" name="frm" id="frm" method="post" enctype="multipart/form-data">
+                          
+                          
+                              <fieldset>
+          <legend><?php echo ucfirst(str_replace('_',' ',$module_name)); ?> Management</legend>
+          <div class="control-group">
+            <label class="control-label" for="typeahead">Page Name </label>
+            <div class="controls">
+              <select name="page" onChange="home_div(this.value)" id="page">
+                  <!--<option value="contact_us" <?php if($_GET[page]==contact_us) { ?> selected="selected" <?php } ?> >Contact Us</option>
+                  <option value="privacy_policy" <?php if($_GET[page]==privacy_policy) { ?> selected="selected" <?php } ?>>Privacy Policy</option>-->
+                  <option value="payment_cancel" <?php if($_GET[page]==payment_cancel) { ?> selected="selected" <?php } ?>>Payment Cancel</option>
+                  <!--<option value="faq" <?php if($_GET[page]==faq) { ?> selected="selected" <?php } ?>>FAQ</option>-->
+				 
+              </select><br />
+            </div>
+          </div>
+
+          <div style="display:block" id="how_it_works_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="how_it_works" name="how_it_works" rows="" cols=""><?=$data[0][how_it_works]?></textarea>
+              </div>
+          </div>
+          </div>
+          
+          <div style="display:none" id="contact_us_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="contact_us" name="pval[contact_us]" rows="" cols=""><?=$data[0][contact_us]?></textarea>
+              </div>
+          </div>
+          </div>
+          
+          <div style="display:none" id="privacy_policy_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="privacy_policy" name="pval[privacy_policy]" rows="" cols=""><?=$data[0][privacy_policy]?></textarea>
+              </div>
+          </div>
+          </div>
+		  
+		  
+		  <div style="display:none" id="payment_cancel_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="payment_cancel" name="pval[payment_cancel]" rows="" cols=""><?=$data[0][payment_cancel]?></textarea>
+              </div>
+          </div>
+          </div>
+		  
+		   <div style="display:none" id="faq_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="faq" name="faq" rows="" cols=""><?=$data[0][faq]?></textarea>
+              </div>
+          </div>
+          </div>
+		  
+		   <div style="display:none" id="guidelines_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="guidelines" name="guidelines" rows="" cols=""><?=$data[0][guidelines]?></textarea>
+              </div>
+          </div>
+          </div>
+		  
+		   
+          
+         
+          
+          <div class="form-actions" style="padding:10px 5px 10px 160px;">
+          <input type="button" onclick="validate()" class="btn btn-primary" value="Save">
+          <input type="hidden" name="id" value="1">
+          <input type="hidden" name="type" value="update">
+          <!--<input onclick="back('content_div', '<?php echo $module_name; ?>', '<?php echo $page_no; ?>')" type="reset" class="btn" value="Cancel">-->
+          </div>
+        </fieldset>
+      </form>   
+  </div>
+  </div>
+</div><!--/span-->
+
+</div><!--/row-->
+</div></div>
+<br />
+
+<script>
+function validate()
+{
+	document.frm.submit();
+}
+</script>
+
+
+<script>
+highlight_time_out();
+</script>
+
+<script>
+function home_div(page)
+{	
+	if(page=='how_it_works')
+	{
+		window.location='cms.php?page=how_it_works';	
+	}
+	if(page=='contact_us')
+	{
+		window.location='cms.php?page=contact_us';	
+	}
+	if(page=='privacy_policy')
+	{
+		window.location='cms.php?page=privacy_policy';	
+	}
+	if(page=='payment_cancel')
+	{
+		window.location='cms.php?page=payment_cancel';	
+	}
+	if(page=='faq')
+	{
+		window.location='cms.php?page=faq';	
+	}
+	if(page=='guidelines')
+	{
+		window.location='cms.php?page=guidelines';	
+	}
+	if(page=='tell_us_more')
+	{
+		window.location='cms.php?page=tell_us_more';	
+	}
+	if(page=='resourse_investors')
+	{
+		window.location='cms.php?page=resourse_investors';	
+	}
+	if(page=='resource_entrepreneurs')
+	{
+		window.location='cms.php?page=resource_entrepreneurs';	
+	}
+	if(page=='resourse_overview')
+	{
+		window.location='cms.php?page=resourse_overview';	
+	}
+	if(page=='resourse_moreinfo')
+	{
+		window.location='cms.php?page=resourse_moreinfo';	
+	}
+	if(page=='lending_terms_and_conditions')
+	{
+		window.location='cms.php?page=lending_terms_and_conditions';	
+	}
+
+}
+</script>
+
+	
+<?php if($_GET[page]==how_it_works) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='block';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==contact_us) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='block';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==privacy_policy) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='block';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==payment_cancel) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='block';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==faq) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='block';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==guidelines) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='block';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==tell_us_more) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='block';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==resourse_investors) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='block';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==resource_entrepreneurs) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='block';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==resourse_overview) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='block';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==resourse_moreinfo) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='block';
+		document.getElementById('lending_terms_and_conditions_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==lending_terms_and_conditions) { ?>
+<script>
+		document.getElementById('how_it_works_page').style.display='none';
+		document.getElementById('contact_us_page').style.display='none';
+		document.getElementById('privacy_policy_page').style.display='none';
+		document.getElementById('payment_cancel_page').style.display='none';
+		document.getElementById('faq_page').style.display='none';
+		document.getElementById('guidelines_page').style.display='none';
+		document.getElementById('tell_us_more_page').style.display='none';
+		document.getElementById('resourse_investors_page').style.display='none';
+		document.getElementById('resource_entrepreneurs_page').style.display='none';
+		document.getElementById('resourse_overview_page').style.display='none';
+		document.getElementById('resourse_moreinfo_page').style.display='none';
+		document.getElementById('lending_terms_and_conditions_page').style.display='block';
+</script>
+<?php } ?>
+
+
+

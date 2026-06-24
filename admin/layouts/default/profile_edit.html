@@ -1,0 +1,226 @@
+<style>
+.error_alert
+{
+	width:95%;
+	background-color:#F2DEDE;
+	border-color:#EED3D7;
+	color:#B94A48;
+	padding:8px 35px 8px 14px;
+	margin-bottom:20px;
+}
+</style>
+
+
+	<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?php if($_GET[id]!='') { ?>
+								Edit Profile
+							<?php }else { ?>
+								Add Profile
+							<?php } ?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?php if($_GET[id]!='') { ?>
+								Edit Profile
+							<?php }else { ?>
+								Add New Profile
+							<?php } ?></a>
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form id="profile_list" name="profile_list" action="profile_list.php" method="post" class="form-horizontal">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										<?php if ($_GET[id]!='') { ?>
+										New News Letter Group Details Updated Successfully!
+										<?php } else { ?>
+										New News Letter Group Details Added Successfully!
+										<?php } ?>
+									</div>
+									<div id="category_exists"  class="alert alert-error1 hide">
+										<button class="close" data-dismiss="alert"></button>
+										News Letter Group Already Exists.
+									</div>
+
+
+									<div class="control-group">
+										<label class="control-label"> Gender <span class="required">*</span></label>
+										<div class="controls">
+											<select id="title" name="pval[title]" class="input-box">
+						<option <?php if($data[0]['title']=="Mr") { ?> selected="selected" <?php } ?> value="Mr">Mr</option>
+						<option <?php if($data[0]['title']=="Ms") { ?> selected="selected" <?php } ?> value="Ms">Ms</option>
+						<option <?php if($data[0]['title']=="Mrs") { ?> selected="selected" <?php } ?> value="Mrs">Mrs</option>
+					</select>
+											
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<label class="control-label"> First Name <span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="type" placeholder="First Name"  name="pval[first_name]" id="first_name" value = "<?php echo $data[0]['first_name']; ?>">
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<label class="control-label"> Last Name <span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="type" placeholder="Last Name"  name="pval[last_name]" id="last_name" value = "<?php echo $data[0]['last_name']; ?>">
+										</div>
+									</div>
+									
+									
+									<div class="control-group">
+										<label class="control-label"> Password <span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="password" placeholder="Password"  name="pval[password]" id="password" value="<?=$password[0]?>">
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<label class="control-label">Email <span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="text" placeholder="Email Id"  name="pval[email]" id="email" value = "<?php echo $data[0]['email']; ?>" > 
+										</div>
+									</div>
+
+									<div class="control-group">
+										<label class="control-label">Mobile No <span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="text" placeholder="Mobile No"  name="pval[mobile_no]" id="mobile_no" value = "<?php echo $data[0]['mobile_no']; ?>" onkeypress="return isNumberKey(event)" maxlength="12"> 
+										</div>
+									</div>
+
+
+									<div class="control-group">
+										<label class="control-label"> Gender <span class="required">*</span></label>
+										<div class="controls">
+											<select id="gender" name="pval[gender]" class="input-box">
+						<option <?php if($data[0]['gender']=="Male") { ?> selected="selected" <?php } ?> value="Male">Male</option>
+						<option <?php if($data[0]['gender']=="Female") { ?> selected="selected" <?php } ?> value="Female">Female</option>
+					</select>
+											
+										</div>
+									</div>
+									
+									
+									<div class="control-group">
+										<label class="control-label"> Type <span class="required">*</span></label>
+										<div class="controls">
+											<select id="utype" name="pval[utype]" class="input-box">
+						<option <?php if($data[0]['utype']=="Student") { ?> selected="selected" <?php } ?> value="Student">Student</option>
+						<option <?php if($data[0]['utype']=="Career Professional") { ?> selected="selected" <?php } ?> value="Career Professional">Career Professional</option>
+					</select>
+											
+										</div>
+									</div>
+									
+									
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Status <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[status]" title="Select the Status!" >
+												<?php build_select_options($status_array, $pval['status']); ?>
+											</select>
+										</div>
+									</div>
+
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Submit</button>
+									<?php if ($_GET[id]!='') { ?>
+										<input type="hidden" name="id" id="id" value="<?php echo $_GET['id']; ?>">
+										<input type="hidden" name="type" value="update">
+									<?php } else { ?>
+										<input type="hidden" name="type" value="add" />
+									<?php } ?>
+										<button type="button" onClick="window.location='profile_list.php'" class="btn">Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+
+<script>
+	function isNumberKey(evt) {
+    var charCode = (evt.which) ? evt.which : event.keyCode;
+    if ((charCode < 48 || charCode > 57))
+        return false;
+
+    return true;
+}
+
+
+function category_check_up(university)
+{
+//alert(category);
+		$.ajax({
+          type: "POST",
+          url: "blogs_edit.php",
+          data:{
+                type : "exists",
+				title : title,
+				mod : "Ajax"
+           },
+           success: function(msg)
+		   {
+		   //alert(msg);
+		   		if(msg==1)
+				{
+		   			document.getElementById("title_exists").style.display='block';
+					return false;
+				}
+				else
+				{
+					document.category.submit();
+				}
+			}
+      });
+}
+</script>
+
+
+<script>
+highlight_time_out();
+</script>

@@ -1,0 +1,941 @@
+
+
+<!--Check Editor-->
+<script type="text/javascript" src="assets/plugins/ckeditor/ckeditor.js"></script>
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
+<script src="http://code.jquery.com/jquery-1.8.2.js"></script>
+<script src="http://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
+<!--Check Editor-->
+<!--Date Picker-->
+<script type="text/javascript">
+$(function() {
+var date = new Date();
+var currentMonth = date.getMonth();
+var currentDate = date.getDate();
+var currentYear = date.getFullYear();
+$('#datepicker1').datepicker({
+minDate: new Date(currentYear, currentMonth, currentDate)
+});
+$('#datepicker2').datepicker({
+minDate: new Date(currentYear, currentMonth, currentDate)
+});
+$('#datepicker3').datepicker({
+minDate: new Date(currentYear, currentMonth, currentDate)
+});
+});
+</script>
+<!--Date Picker-->
+
+
+
+
+<style>
+.error_alert
+{
+	width:95%;
+	background-color:#F2DEDE;
+	border-color:#EED3D7;
+	color:#B94A48;
+	padding:8px 35px 8px 14px;
+	margin-bottom:20px;
+}
+</style>
+	<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form id="company_edit" action="company_edit.php" name="company_edit" method="post" class="form-horizontal" enctype="multipart/form-data">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										<?php if ($_GET[id]!='') { ?>
+										Company Details Updated Successfully!
+										<? } else { ?>
+										Company Details Added Successfully!
+										<? } ?>
+									</div>
+									<div class="alert alert-error1 hide">
+										Company Already Exists
+										<button class="close" data-dismiss="alert"></button>
+									</div>
+									
+									<!--<div class="control-group">
+										<label class="control-label">Category<span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[category_id]" id="category_id" >
+												<option value="">Select Category</option>
+												<?php build_get_select($category_list,'category',$data[0]['category_id']); ?>
+											</select>
+										</div>
+									</div>-->
+									<div class="control-group">
+										<label class="control-label">Company Name<span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="text" placeholder="Company Name"  name="pval[name]" id="name" value = "<?php echo $data[0]['name']; ?>">
+										</div>
+									</div>
+                                    
+                                    <!--Single Image Upload-->
+									<div class="control-group">
+										<label class="control-label">Logo<span class="required">*</span></label>
+										<div class="controls">
+											<input type="file" name="logo" id="logo">
+											<?php echo Upload::single_images_edit_display($data[0][logo],$folder_name); ?><br />
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<label class="control-label">Funding Goal ($)<span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="text" placeholder="Funding Goal"  name="pval[funding_goal]" id="funding_goal" value = "<?php echo $data[0]['funding_goal']; ?>">
+										</div>
+									</div>
+                                    
+                                    <?php
+                                    $timestamp = strtotime( $data[0]['start_date'] );
+                                    $d=date( 'm/d/Y', $timestamp );
+                                    //print date( 'Y-m-d', $timestamp );	?>
+                                    <div class="control-group">
+										<label class="control-label">Starting Date <span class="required">*</span></label>
+										<div class="controls">
+											 <input name="pval[start_date]" id="datepicker1"  type="text" value = "<?php echo $d; ?>"/>
+										</div>
+									</div>
+                                    
+                                    <?php
+                                    $timestamp = strtotime( $data[0]['fiscal_end_date'] );
+                                    $d=date( 'm/d/Y', $timestamp );
+                                    //print date( 'Y-m-d', $timestamp );	?>
+                                    <div class="control-group">
+										<label class="control-label">Fiscal End Date <span class="required">*</span></label>
+										<div class="controls">
+											 <input name="pval[fiscal_end_date]" id="datepicker2"  type="text" value = "<?php echo $d; ?>"/>
+										</div>
+									</div>
+                                    
+                                    <?php
+                                    $timestamp = strtotime( $data[0]['end_date'] );
+                                    $d=date( 'm/d/Y', $timestamp );
+                                    //print date( 'Y-m-d', $timestamp );	?>
+                                    <div class="control-group">
+										<label class="control-label">End Date <span class="required">*</span></label>
+										<div class="controls">
+											 <input name="pval[end_date]" id="datepicker3"  type="text" value = "<?php echo $d; ?>"/>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Supply chain relation <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[supply_chain_relation]" id="supply_chain_relation" title="Select the Status!" >
+											<option value="yes" <?php echo ($data[0][supply_chain_relation]=='yes')?'selected="selected"':'';?>>Yes</option>
+                                             <option value="no" <?php echo ($data[0][supply_chain_relation]=='no')?'selected="selected"':'';?>>No</option>	
+											</select>
+										</div>
+									</div>
+                                           
+                                    <div class="control-group">
+										<label class="control-label">Strategic Relation <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[strategic_relation]" title="Select the Status!" >
+                                                <option value="yes" <?php echo ($data[0][strategic_relation]=='yes')?'selected="selected"':'';?>>Yes</option>
+												<option value="no" <?php echo ($data[0][strategic_relation]=='no')?'selected="selected"':'';?>>No</option>											
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Advisor <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[advisor]" title="Select the Status!" >
+                                                <option value="yes" <?php echo ($data[0][advisor]=='yes')?'selected="selected"':'';?>>Yes</option>
+												 <option value="no" <?php echo ($data[0][advisor]=='no')?'selected="selected"':'';?>>No</option>											
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Board of Advisor <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[board_of_advisor]" title="Select the Status!" >
+                                                <option value="yes" <?php echo ($data[0][board_of_advisor]=='yes')?'selected="selected"':'';?>>Yes</option>	
+												<option value="no" <?php echo ($data[0][board_of_advisor]=='no')?'selected="selected"':'';?>>No</option>										
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Board of Directors <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[board_of_directors]" title="Select the Status!" >
+                                                <option value="yes" <?php echo ($data[0][board_of_directors]=='yes')?'selected="selected"':'';?>>Yes</option>
+												<option value="no" <?php echo ($data[0][board_of_directors]=='no')?'selected="selected"':'';?>>No</option>											
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Intellectual Property <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[intellectual_property]" title="Select the Status!" >
+                                                <option value="yes" <?php echo ($data[0][intellectual_property]=='yes')?'selected="selected"':'';?>>Yes</option>
+												 <option value="no" <?php echo ($data[0][intellectual_property]=='no')?'selected="selected"':'';?>>No</option>											
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Is the company currently seeking investment capital or debt financing? <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[investment_dept]" title="Select the Status!" >
+                                                <option value="yes" <?php echo ($data[0][investment_dept]=='yes')?'selected="selected"':'';?>>Yes</option>
+												<option value="no" <?php echo ($data[0][investment_dept]=='no')?'selected="selected"':'';?>>No</option>												
+											</select>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<label class="control-label">Address</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Address"  name="pval[address]" id="address" value = "<?php echo $data[0]['address']; ?>">
+										</div>
+                                    </div>
+                                     
+									<div class="control-group">
+										<label class="control-label">City</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="City"  name="pval[city]" id="city" value = "<?php echo $data[0]['city']; ?>">
+										</div>
+                                    </div>
+                                    
+									<div class="control-group">
+										<label class="control-label">State</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="State"  name="pval[state]" id="state" value = "<?php echo $data[0]['state']; ?>">
+										</div>
+                                    
+									<div class="control-group">
+										<label class="control-label">Zipcode</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Zipcode"  name="pval[zipcode]" id="zipcode" value = "<?php echo $data[0]['zipcode']; ?>">
+										</div>
+									</div>
+                                    
+									<div class="control-group">
+										<label class="control-label">Country</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Country"  name="pval[country]" id="country" value = "<?php echo $data[0]['country']; ?>">
+										</div>
+									</div>  
+                                    
+									<div class="control-group">
+										<label class="control-label">Website</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Website"  name="pval[website]" id="website" value = "<?php echo $data[0]['website']; ?>">
+										</div>
+									</div>  
+                                    
+									<div class="control-group">
+										<label class="control-label">Phone</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Phone"  name="pval[phone]" id="phone" value = "<?php echo $data[0]['phone'];?>">
+										</div>
+									</div>  
+                                    
+									<div class="control-group">
+										<label class="control-label">Mobile</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Mobile"  name="pval[mobile]" id="mobile" value = "<?php echo $data[0]['mobile']; ?>">
+										</div>
+									</div>  
+                                    
+									<div class="control-group">
+										<label class="control-label">Other contact</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Other contact"  name="pval[other_contact]" id="other_contact" value = "<?php echo $data[0]['other_contact']; ?>">
+										</div>
+									</div>   
+                                    
+									<div class="control-group">
+										<label class="control-label">EIN</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Employee ID No."  name="pval[ein]" id="ein" value = "<?php echo $data[0]['ein']; ?>">
+										</div>
+									</div>       
+                                                                     
+                                    <div class="control-group">
+										<label class="control-label">Description <span class="required">*</span></label>
+										<div class="controls">
+											<textarea name="pval[company_gen_description]" id="description	" cols="20" rows="5" style="width:80%; height:150px;"><?php echo stripslashes($data[0]['company_gen_description']); ?></textarea> 
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Legal Formation <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[legal_formation]" id="legal_formation" title="Select the Status!" >
+                                                <option selected="selected" value="">Select Formation</option>
+                                                <option value="S-Corporation" <?php echo ($data[0][legal_formation]=="S-Corporation")?'selected="selected"':'';?>>S-Corporation</option>
+                                                <option value="C-Corporation" <?php echo ($data[0][legal_formation]=="C-Corporation")?'selected="selected"':'';?>>C-Corporation</option>
+                                                <option value="Limited Liability Company" <?php echo ($data[0][legal_formation]=="Limited Liability Company")?'selected="selected"':'';?>>Limited Liability Company</option>
+                                                <option value="Sole Proprietorship" <?php echo ($data[0][legal_formation]=="Sole Proprietorship")?'selected="selected"':'';?>>Sole Proprietorship</option>
+                                                <option value="General Partnership" <?php echo ($data[0][legal_formation]=="General Partnership")?'selected="selected"':'';?>>General Partnership</option>
+                                                <option value="Limited Partnership" <?php echo ($data[0][legal_formation]=="Limited Partnership")?'selected="selected"':'';?>>Limited Partnership</option>
+                                                <option value="Corporation" <?php echo ($data[0][legal_formation]=="Corporation")?'selected="selected"':'';?>>Corporation</option>
+                                                <option value="Cooperative" <?php echo ($data[0][legal_formation]=="Cooperative")?'selected="selected"':'';?>>Cooperative</option>
+                                                <option value="Other Legal Formation" <?php echo ($data[0][legal_formation]=="Other Legal Formation")?'selected="selected"':'';?>>Other Legal Formation</option>										
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Financial Record <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[financial_record]" title="Select the Status!" >
+                                                <option value="completed" <?php echo ($data[0][financial_record]=="completed")?'selected="selected"':'';?>>Completed</option>
+                                                <option value="incomplete" <?php echo ($data[0][financial_record]=="incomplete")?'selected="selected"':'';?>>In-complete</option>
+                                                <option value="not-attempted" <?php echo ($data[0][financial_record]=="not-attempted")?'selected="selected"':'';?>>Not Attempted</option>
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Financial Projection<span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[financial_projection]" title="Select the Status!" >
+                                                <option value="completed" <?php echo ($data[0][financial_projection]=="completed")?'selected="selected"':'';?>>Completed</option>
+                                                <option value="incomplete" <?php echo ($data[0][financial_projection]=="incomplete")?'selected="selected"':'';?>>In-complete</option>
+                                                <option value="not-attempted" <?php echo ($data[0][financial_projection]=="not-attempted")?'selected="selected"':'';?>>Not Attempted</option>
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Market Assessment<span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[market_assessment]" title="Select the Status!" >
+                                                <option value="completed" <?php echo ($data[0][market_assessment]=="completed")?'selected="selected"':'';?>>Completed</option>
+                                                <option value="incomplete" <?php echo ($data[0][market_assessment]=="incomplete")?'selected="selected"':'';?>>In-complete</option>
+                                                <option value="not-attempted" <?php echo ($data[0][market_assessment]=="not-attempted")?'selected="selected"':'';?>>Not Attempted</option>
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Competitive Assessment<span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[competitive_assessment]" title="Select the Status!" >
+                                                <option value="completed" <?php echo ($data[0][competitive_assessment]=="completed")?'selected="selected"':'';?>>Completed</option>
+                                                <option value="incomplete" <?php echo ($data[0][competitive_assessment]=="incomplete")?'selected="selected"':'';?>>In-complete</option>
+                                                <option value="not-attempted" <?php echo ($data[0][competitive_assessment]=="not-attempted")?'selected="selected"':'';?>>Not Attempted</option>
+											</select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Business Plan<span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[business_plan]" title="Select the Status!" >
+                                                <option value="completed" <?php echo ($data[0][business_plan]=="completed")?'selected="selected"':'';?>>Completed</option>
+                                                <option value="incomplete" <?php echo ($data[0][business_plan]=="incomplete")?'selected="selected"':'';?>>In-complete</option>
+                                                <option value="not-attempted" <?php echo ($data[0][business_plan]=="not-attempted")?'selected="selected"':'';?>>Not Attempted</option>
+											</select>
+										</div>
+									</div>   
+                                                                     
+                                    <div class="control-group">
+										<label class="control-label">Specific Business Model <span class="required">*</span></label>
+										<div class="controls">
+											<textarea  name="pval[specific_business_model]" id="description	" cols="20" rows="5" style="width:80%; height:150px;"><?php echo stripslashes($data[0]['specific_business_model']); ?></textarea> 
+										</div>
+									</div>   
+                                                                     
+                                    <div class="control-group">
+										<label class="control-label"> Primary industry sector <span class="required">*</span></label>
+										<div class="controls">
+											<p><label class="tree-val"><? if($data[0][industry]=="") { ?>Please select an industry sector <? } else { ?> <?=$data[0][industry];?> <? } ?></label> </p>
+											<style type="text/css">
+                                                .tree, .sub-cat-ul, .inner-cat-ul{ width:100%; margin:10px 0; padding-left:25px;  }
+                                                .tree li{color:#555; line-height:20px; cursor:pointer;}
+                                                .tree .cat-li{list-style:square !important;}
+                                                .tree .sub-cat-li{list-style:disc !important;}
+                                                .tree .inner-cat-li{list-style: circle !important;}
+                                                .tree ul{display:none;}
+                                                .active{color:#0066FF;font-weight:bold;}
+												.tree-val{font-style:italic;font-size:11px;color:#36F;line-height:33px;}
+                                            </style>
+                                            <script>
+                                                $(document).ready(function(){
+                                                    $(".tree div").click(function(){
+                                                        var id = $(this).attr("data-val");
+                                                        var ul = $(this).attr("data-ul");
+                                                        $(".tree-val").html(id);
+                                                        $("#industry").val(id);
+                                                        $("."+ul).slideToggle("Fade");
+                                                    });
+                                                });
+                                            </script>
+                                            <input type="hidden" name="pval[industry]" class="industry" id="industry" value="<?=$data[0][industry];?>" size="100" required>
+                                            <ul class="cat-ul tree">
+                                            <?php
+                                            //LEVEL1
+                                            
+                                            $category = main::category();
+                                            foreach($category as $cat){?>
+                                                <li class="cat-li">
+                                                    <div data-ul="sub-cat-ul<?=$cat['category_id']?>" data-val="<?=$cat['category']?>"><?=$cat['category']?></div>
+                                                    <?php
+                                                    $subcat = main::sub_category($cat['category_id']);
+                                                    if(count($subcat)){
+                                                        //LEVEL2
+                                                        echo '<ul class="sub-cat-ul sub-cat-ul'.$cat['category_id'].'">';
+                                                        foreach($subcat as $sub){
+                                                            echo '<li class="sub-cat-li"><div data-ul="inner-cat-ul'.$sub['sub_category_id'].'" data-val="'.$cat['category'].' > '.$sub['sub_category'].'">'.$sub['sub_category'].'</div>';
+                                                            $innercat = main::inner_category($cat['category_id'], $sub['sub_category_id']);
+                                                            if(count($innercat)){
+                                                                //LEVEL3
+                                                                echo '<ul class="inner-cat-ul inner-cat-ul'.$sub['sub_category_id'].'">';
+                                                                foreach($innercat as $inner){
+                                                                    echo '<li class="inner-cat-li"><div data-val="'.$cat['category'].' > '.$sub['sub_category'].' > '.$inner['inner_category'].'">'.$inner['inner_category'].'</div></li>';
+                                                                }
+                                                                echo '</ul>';
+                                                            }
+                                                            echo '</li>';
+                                                        }
+                                                        echo '</ul>';
+                                                    }
+                                                    ?>
+                                                </li>
+                                            <?php
+                                            }
+                                            ?>
+                                            </ul>
+										</div>
+									</div>
+                                    
+									<div class="control-group">
+										<label class="control-label">Number of Supplier Relationship</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Number of Supplier Relationship"  name="pval[no_of_supplier_relationship]" id="name" value = "<?php echo $data[0]['no_of_supplier_relationship']; ?>">
+										</div>
+									</div>   
+                                    
+									<div class="control-group">
+										<label class="control-label">Number of Buyer Relationship</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Number of Buyer Relationship"  name="pval[no_of_buyer_relationship]" id="name" value = "<?php echo $data[0]['no_of_buyer_relationship']; ?>">
+										</div>
+									</div>       
+                                                                     
+                                    <div class="control-group">
+										<label class="control-label">Key Supply Chain Partners <span class="required">*</span></label>
+										<div class="controls">
+											<textarea name="pval[key_supply_chain_partners]" id="description	" cols="20" rows="5" style="width:80%; height:150px;"><?php echo stripslashes($data[0]['key_supply_chain_partners']); ?></textarea> 
+										</div>
+									</div>
+                                    
+									<div class="control-group">
+										<label class="control-label">Number of Strategic Relationship</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Number of Strategic Relationship"  name="pval[no_of_strategic_relationship]" id="name" value = "<?php echo $data[0]['no_of_strategic_relationship']; ?>">
+										</div>
+									</div>   
+                                                                     
+                                    <div class="control-group">
+										<label class="control-label">Key Strategic Partners <span class="required">*</span></label>
+										<div class="controls">
+											<textarea  name="pval[key_strategic_relationship]" id="description	" cols="20" rows="5" style="width:80%; height:150px;"><?php echo stripslashes($data[0]['key_strategic_relationship']); ?></textarea> 
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Historical and projected employee head count<span class="required">*</span></label>
+										<div class="controls">
+											<? $current_year=date(Y); ?>
+                                            <p>
+                                            <table border="0" cellspacing="0" cellpadding="0" class="direct_table">
+                                               <tr>
+                                                <td>&nbsp;</td>
+                                                <td><?=$fiscal_year[0]-3;?></td>
+                                                <td><?=$fiscal_year[0]-2;?></td>
+                                                <td><?=$fiscal_year[0]-1;?></td>
+                                                <td><?=$fiscal_year[0];?></td>
+                                                <td><?=$fiscal_year[0]+1;?></td>
+                                                <td><?=$fiscal_year[0]+2;?></td>
+                                                <td><?=$fiscal_year[0]+3;?></td>
+                                                <td><?=$fiscal_year[0]+4;?></td>
+                                              </tr>
+                                             	<input type="hidden" name="historical1" id="historical1" value="<?=$fiscal_year[0]-3;?>">
+                                                <input type="hidden" name="historical2" id="historical2" value="<?=$fiscal_year[0]-2;?>">
+                                                <input type="hidden" name="historical3" id="historical3" value="<?=$fiscal_year[0]-1;?>">
+                                                <input type="hidden" name="historical4" id="historical4" value="<?=$fiscal_year[0];?>">
+                                                <input type="hidden" name="historical5" id="historical5" value="<?=$fiscal_year[0]+1;?>">
+                                                <input type="hidden" name="historical6" id="historical6" value="<?=$fiscal_year[0]+2;?>">
+                                                <input type="hidden" name="historical7" id="historical7" value="<?=$fiscal_year[0]+3;?>">
+                                                <input type="hidden" name="historical8" id="historical8" value="<?=$fiscal_year[0]+4;?>">
+                                                
+                                                <? 
+                                                $d=explode(',' , $data[0][direct_cost]);
+                                                $s=explode(',' , $data[0][sales_marketing_employees]);
+                                                $g=explode(',' , $data[0][gen_admin_employees]);
+                                                $r=explode(',' , $data[0][research_dev_employees]);
+                                                ?>
+                                                
+                                              <tr>
+                                                <td>Direct Cost of Revenue Employees</td>
+                                                <td><input type="text" name="direct_cost1" id="direct_cost1" placeholder="0" class="fiscal" <? if($fiscal_year[0]-3 < $fiscal_year[0]) { ?> readonly=""  style="background-color:#CCCCCC"  <? } else { ?> style="background-color:#fff" <? } ?> value="<? $c1=explode('-',$d[0]); echo $c1[1]; ?>"></td>
+                                                
+                                                <td><input type="text" name="direct_cost2" id="direct_cost2" placeholder="0" class="fiscal" <? if($fiscal_year[0]-2 < $fiscal_year[0]) { ?> readonly="" style="background-color:#CCCCCC" <? } else { ?> style="background-color:#fff" <? } ?> value="<? $c2=explode('-',$d[1]); echo $c2[1]; ?>"></td>
+                                                
+                                                <td><input type="text" name="direct_cost3" id="direct_cost3" placeholder="0" class="fiscal" <? if($fiscal_year[0]-1 < $fiscal_year[0]) { ?> readonly="" style="background-color:#CCCCCC" <? } else { ?> style="background-color:#fff" <? } ?> value="<? $c3=explode('-',$d[2]); echo $c3[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="direct_cost4" id="direct_cost4" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $c4=explode('-',$d[3]); echo $c4[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="direct_cost5" id="direct_cost5" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $c5=explode('-',$d[4]); echo $c5[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="direct_cost6" id="direct_cost6" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $c6=explode('-',$d[5]); echo $c6[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="direct_cost7" id="direct_cost7" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $c7=explode('-',$d[6]); echo $c7[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="direct_cost8" id="direct_cost8" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $c8=explode('-',$d[7]); echo $c8[1]; ?>"></td>
+                                                
+                                              </tr>
+                                              <tr>
+                                                <td>Sales & Marketing Employees</td>
+                                                <td><input type="text" name="sales_marketing_employees1" id="sales_marketing_employees1" placeholder="0" class="fiscal" <? if($fiscal_year[0]-3 < $fiscal_year[0]) { ?> readonly=""  style="background-color:#CCCCCC"  <? } else { ?> style="background-color:#fff" <? } ?> value="<? $t1=explode('-',$s[0]); echo $t1[1]; ?>"></td>
+                                                
+                                                <td><input type="text" name="sales_marketing_employees2" id="sales_marketing_employees2" placeholder="0" class="fiscal" <? if($fiscal_year[0]-2 < $fiscal_year[0]) { ?> readonly="" style="background-color:#CCCCCC" <? } else { ?> style="background-color:#fff" <? } ?> value="<? $t2=explode('-',$s[1]); echo $t2[1]; ?>"></td>
+                                                
+                                                <td><input type="text" name="sales_marketing_employees3" id="sales_marketing_employees3" placeholder="0" class="fiscal" <? if($fiscal_year[0]-1 < $fiscal_year[0]) { ?> readonly="" style="background-color:#CCCCCC" <? } else { ?> style="background-color:#fff" <? } ?> value="<? $t3=explode('-',$s[2]); echo $t3[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="sales_marketing_employees4" id="sales_marketing_employees4" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $t4=explode('-',$s[3]); echo $t4[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="sales_marketing_employees5" id="sales_marketing_employees5" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $t5=explode('-',$s[4]); echo $t5[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="sales_marketing_employees6" id="sales_marketing_employees6" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $t6=explode('-',$s[5]); echo $t6[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="sales_marketing_employees7" id="sales_marketing_employees7" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $t7=explode('-',$s[6]); echo $t7[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="sales_marketing_employees8" id="sales_marketing_employees8" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $t8=explode('-',$s[7]); echo $t8[1]; ?>"></td>
+                                              </tr>
+                                              <tr>
+                                              	<td>General & Administrative Employees 	</td>
+                                             	<td><input type="text" name="gen_admin_employees1" id="gen_admin_employees1" placeholder="0" class="fiscal" <? if($fiscal_year[0]-3 < $fiscal_year[0]) { ?> readonly=""  style="background-color:#CCCCCC"  <? } else { ?> style="background-color:#fff" <? } ?> value="<? $n1=explode('-',$g[0]); echo $n1[1]; ?>"></td>
+                                                
+                                                <td><input type="text" name="gen_admin_employees2" id="gen_admin_employees2" placeholder="0" class="fiscal" <? if($fiscal_year[0]-2 < $fiscal_year[0]) { ?> readonly="" style="background-color:#CCCCCC" <? } else { ?> style="background-color:#fff" <? } ?> value="<? $n2=explode('-',$g[1]); echo $n2[1]; ?>"></td>
+                                                
+                                                <td><input type="text" name="gen_admin_employees3" id="gen_admin_employees3" placeholder="0" class="fiscal" <? if($fiscal_year[0]-1 < $fiscal_year[0]) { ?> readonly="" style="background-color:#CCCCCC" <? } else { ?> style="background-color:#fff" <? } ?> value="<? $n3=explode('-',$g[2]); echo $n3[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="gen_admin_employees4" id="gen_admin_employees4" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $n4=explode('-',$g[3]); echo $n4[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="gen_admin_employees5" id="gen_admin_employees5" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $n5=explode('-',$g[4]); echo $n5[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="gen_admin_employees6" id="gen_admin_employees6" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $n6=explode('-',$g[5]); echo $n6[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="gen_admin_employees7" id="gen_admin_employees7" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $n7=explode('-',$g[6]); echo $n7[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="gen_admin_employees8" id="gen_admin_employees8" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $n8=explode('-',$g[7]); echo $n8[1]; ?>"></td>
+                                              </tr>
+                                              <tr>
+                                                <td>Research & Development Employees</td>
+                                                 <td><input type="text" name="research_dev_employees1" id="research_dev_employees1" placeholder="0" class="fiscal" <? if($fiscal_year[0]-3 < $fiscal_year[0]) { ?> readonly=""  style="background-color:#CCCCCC"  <? } else { ?> style="background-color:#fff" <? } ?> value="<? $rr1=explode('-',$r[0]); echo $rr1[1]; ?>"></td>
+                                                
+                                                <td><input type="text" name="research_dev_employees2" id="research_dev_employees2" placeholder="0" class="fiscal" <? if($fiscal_year[0]-2 < $fiscal_year[0]) { ?> readonly="" style="background-color:#CCCCCC" <? } else { ?> style="background-color:#fff" <? } ?> value="<? $rr2=explode('-',$g[1]); echo $rr2[1]; ?>"></td>
+                                                
+                                                <td><input type="text" name="research_dev_employees3" id="research_dev_employees3" placeholder="0" class="fiscal" <? if($fiscal_year[0]-1 < $fiscal_year[0]) { ?> readonly="" style="background-color:#CCCCCC" <? } else { ?> style="background-color:#fff" <? } ?> value="<? $rr3=explode('-',$g[2]); echo $rr3[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="research_dev_employees4" id="research_dev_employees4" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $rr4=explode('-',$g[3]); echo $rr4[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="research_dev_employees5" id="research_dev_employees5" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $rr5=explode('-',$g[4]); echo $rr5[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="research_dev_employees6" id="research_dev_employees6" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $rr6=explode('-',$g[5]); echo $rr6[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="research_dev_employees7" id="research_dev_employees7" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $rr7=explode('-',$g[6]); echo $rr7[1]; ?>"></td>
+                                                
+                                                <td style="background-color:#cedef2"><input type="text" name="research_dev_employees8" id="research_dev_employees8" placeholder="0" class="fiscal" style="background-color:#cedef2" value="<? $rr8=explode('-',$g[7]); echo $rr8[1]; ?>"></td>
+                                              </tr>
+                                          </table>
+                                          </p>
+										</div>
+									</div>   
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Staffing of skilled employees<span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[staffing_of_skilled_employees]" title="Select the Status!" >
+                                                <option value="difficult" <?php echo ($data[0][staffing_of_skilled_employees]=="difficult")?'selected="selected"':'';?>>Difficult</option>
+                                                <option value="easy" <?php echo ($data[0][staffing_of_skilled_employees]=="easy")?'selected="selected"':'';?>>Easy</option>
+											</select>
+										</div>
+									</div>
+                                    
+									<div class="control-group">
+										<label class="control-label">Hours of professional advice</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Hours of professional advice"  name="pval[hours_of_professional_advice]" id="name" value = "<?php echo $data[0]['hours_of_professional_advice']; ?>">
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">No of board advisors</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="No of board advisors"  name="pval[no_of_board_advisors]" id="name" value = "<?php echo $data[0]['no_of_board_advisors']; ?>">
+										</div>
+									</div>   
+                                    
+									<div class="control-group">
+										<label class="control-label">No of board directors</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="No of board directors"  name="pval[no_of_board_directors]" id="name" value = "<?php echo $data[0]['no_of_board_directors']; ?>">
+										</div>
+									</div> 
+                                    
+                                    
+									<div class="control-group">
+										<label class="control-label">Total number of patents, trademarks, and copyrights</label>
+										<div class="controls">
+											<table width="100%" border="0" cellspacing="0" cellpadding="0" style=" border:1px solid #ddd; font-size:13px;" class="patenttable">
+                                                <tr>
+                                                    <td>&nbsp;</td>
+                                                    <td>U.S. Patents</td>
+                                                    <td>International Patents</td>
+                                                    <td>Trademarks</td>
+                                                    <td>Copyrights</td>
+                                                </tr>
+                                                <? 
+                                                $no_of_patents=explode(',' , $data[0][no_of_patents]);
+                                                ?>
+                                                <tr>
+                                                    <td>Pending</td>
+                                                    <td><input type="text" onKeyPress="return /\d/.test(String.fromCharCode(((event||window.event).which||(event||window.event).which)));"  name="no_of_patents1" id="direct_cost1" placeholder="0" class="fiscal" value="<?=$no_of_patents[0];?>"></td>
+                                                    <td><input type="text" onKeyPress="return /\d/.test(String.fromCharCode(((event||window.event).which||(event||window.event).which)));"  name="no_of_patents2" id="direct_cost2" placeholder="0" class="fiscal" value="<?=$no_of_patents[1];?>"></td>
+                                                    <td><input type="text" onKeyPress="return /\d/.test(String.fromCharCode(((event||window.event).which||(event||window.event).which)));"  name="no_of_patents3" id="direct_cost3" placeholder="0" class="fiscal" value="<?=$no_of_patents[2];?>"></td>
+                                                    <td><input type="text" onKeyPress="return /\d/.test(String.fromCharCode(((event||window.event).which||(event||window.event).which)));"  name="no_of_patents4" id="direct_cost4" placeholder="0" class="fiscal" value="<?=$no_of_patents[3];?>"></td>
+                                                </tr>
+                                                <tr>
+                                                <td>Granted</td>
+                                                    <td><input type="text" onKeyPress="return /\d/.test(String.fromCharCode(((event||window.event).which||(event||window.event).which)));"  name="no_of_patents5" id="direct_cost5" placeholder="0" class="fiscal" value="<?=$no_of_patents[4];?>"></td>
+                                                    <td><input type="text" onKeyPress="return /\d/.test(String.fromCharCode(((event||window.event).which||(event||window.event).which)));"  name="no_of_patents6" id="direct_cost6" placeholder="0" class="fiscal" value="<?=$no_of_patents[5];?>"></td>
+                                                    <td><input type="text" onKeyPress="return /\d/.test(String.fromCharCode(((event||window.event).which||(event||window.event).which)));"  name="no_of_patents7" id="direct_cost7" placeholder="0" class="fiscal" value="<?=$no_of_patents[6];?>"></td>
+                                                    <td><input type="text" onKeyPress="return /\d/.test(String.fromCharCode(((event||window.event).which||(event||window.event).which)));"  name="no_of_patents8" id="direct_cost8" placeholder="0" class="fiscal" value="<?=$no_of_patents[7];?>"></td>
+                                                </tr>	
+                                            </table>
+                                            <style>
+                                            	.fiscal{width:74px; border:none;height: 30px;text-align: center;}
+												.fiscal td{border:1px solid;}
+                                            </style>
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">No of board directors</label>
+										<div class="controls">
+										<p><input type="radio" name="intend_to_protect" id="intend_to_protect" <? if($data[0][intend_to_protect]=="Patents") { ?> checked="checked" <? } ?> value="Patents"> Patents <br>
+			<input type="radio" name="intend_to_protect" id="intend_to_protect" <? if($data[0][intend_to_protect]=="Copyrights") { ?> checked="checked" <? } ?>  value="Copyrights"> Copyrights <br>
+			 <input type="radio" name="intend_to_protect" id="intend_to_protect" <? if($data[0][intend_to_protect]=="Trade Secrets") { ?> checked="checked" <? } ?> value="Trade Secrets"> Trade Secrets <br>
+			 <input type="radio" name="intend_to_protect" id="intend_to_protect" <? if($data[0][intend_to_protect]=="Not Certain") { ?> checked="checked" <? } ?>  value="Not Certain"> Not Certain <br>
+			 <input type="radio" name="intend_to_protect" id="intend_to_protect" <? if($data[0][intend_to_protect]=="Not Applicable") { ?> checked="checked" <? } ?> value="Not Applicable"> Not Applicable <br>
+			 <input type="radio" name="intend_to_protect" id="intend_to_protect" <? if($data[0][intend_to_protect]=="Trademarks") { ?> checked="checked" <? } ?> value="Trademarks"> Trademarks </p>
+											<!--<select name="intend_to_protect[]" id="intend_to_protect" class="select_list" multiple="multiple" size="6" style="">
+                                                <option <? if($data[0][intend_to_protect]=="Patents") { ?> selected="selected" <? } ?> value="Patents">Patents</option>
+                                                <option <? if($data[0][intend_to_protect]=="Copyrights") { ?> selected="selected" <? } ?> value="Copyrights">Copyrights</option>
+                                                <option <? if($data[0][intend_to_protect]=="Trade Secrets") { ?> selected="selected" <? } ?> value="Trade Secrets">Trade Secrets</option>
+                                                <option <? if($data[0][intend_to_protect]=="Not Certain") { ?> selected="selected" <? } ?> value="Not Certain">Not Certain</option>
+                                                <option <? if($data[0][intend_to_protect]=="Not Applicable") { ?> selected="selected" <? } ?> value="Not Applicable">Not Applicable</option>
+                                                <option <? if($data[0][intend_to_protect]=="Trademarks") { ?> selected="selected" <? } ?> value="Trademarks">Trademarks</option>           
+                                            </select>-->
+										</div>
+									</div> 
+                                                                     
+                                    <div class="control-group">
+										<label class="control-label">Marketing plan <span class="required">*</span></label>
+										<div class="controls">
+											<textarea    name="pval[marketing_plan]" id="description	" cols="20" rows="5" style="width:80%; height:150px;"><?php echo stripslashes($data[0]['marketing_plan']); ?></textarea> 
+										</div>
+									</div>
+                                                                     
+                                    <div class="control-group">
+										<label class="control-label">Sales plan <span class="required">*</span></label>
+										<div class="controls">
+											<textarea    name="pval[sales_plan]" id="description	" cols="20" rows="5" style="width:80%; height:150px;"><?php echo stripslashes($data[0]['sales_plan']); ?></textarea> 
+										</div>
+									</div>
+                                                                     
+                                    <div class="control-group">
+										<label class="control-label">Info primary competitor <span class="required">*</span></label>
+										<div class="controls">
+											<textarea name="pval[info_primary_competitor]" id="description	" cols="20" rows="5" style="width:80%; height:150px;"><?php echo stripslashes($data[0]['info_primary_competitor']); ?></textarea> 
+										</div>
+									</div>
+                                                                     
+                                    <div class="control-group">
+										<label class="control-label">Strategy for competitor <span class="required">*</span></label>
+										<div class="controls">
+											<textarea  name="pval[strategy_for_competitor]" id="description	" cols="20" rows="5" style="width:80%; height:150px;"><?php echo stripslashes($data[0]['strategy_for_competitor']); ?></textarea> 
+										</div>
+									</div>
+                                    
+									<div class="control-group">
+										<label class="control-label">No.of company founded	</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="No of company founded"  name="pval[no_of_company_founded]" id="name" value = "<?php echo $data[0]['no_of_company_founded']; ?>">
+										</div>
+									</div>   
+                                    
+									<div class="control-group">
+										<label class="control-label">Operating companies</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="No of board directors"  name="pval[operating_companies]" id="name" value = "<?php echo $data[0]['operating_companies']; ?>">
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">Measure describe	</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="No of company founded"  name="pval[measure_describe]" id="name" value = "<?php echo $data[0]['measure_describe']; ?>">
+										</div>
+									</div>   
+                                    
+									<div class="control-group">
+										<label class="control-label">Annual growth</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="No of board directors"  name="pval[annual_growth]" id="name" value = "<?php echo $data[0]['annual_growth']; ?>">
+										</div>
+									</div> 
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Method of revenue established</label>
+										<div class="controls">
+											<select name="pval[method_of_revenue_established]" class="input_fld" style="width: 388px;">
+                                                <option selected="selected" value="">Select One</option>
+                                                <option <? if($data[0][method_of_revenue_established]=="Extrapolated from Historical Revenue Trend") { ?> selected="selected" <? } ?> value="Extrapolated from Historical Revenue Trend">Extrapolated from Historical Revenue Trend</option>
+                                                <option <? if($data[0][method_of_revenue_established]=="Based on Assumed Market Shares") { ?> selected="selected" <? } ?> value="Based on Assumed Market Shares">Based on Assumed Market Shares</option>
+                                                <option <? if($data[0][method_of_revenue_established]=="Based on Performance of Comparable Enterprise(s)") { ?> selected="selected" <? } ?> value="Based on Performance of Comparable Enterprise(s)">Based on Performance of Comparable Enterprise(s)</option>
+                                                <option <? if($data[0][method_of_revenue_established]=="Other Method") { ?> selected="selected" <? } ?> value="Other Method">Other Method</option>
+                                            </select>
+										</div>
+									</div>
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Method of operational cost established</label>
+										<div class="controls">
+											<select name="pval[method_of_operational_cost_established]" class="input_fld" style="width: 388px;">
+                                                <option selected="selected" value="">Select One</option>
+                                                <option <? if($data[0][method_of_operational_cost_established]=="Extrapolated from Historical Cost Trends") { ?> selected="selected" <? } ?> value="Extrapolated from Historical Cost Trends">Extrapolated from Historical Cost Trends</option>
+                                                <option <? if($data[0][method_of_operational_cost_established]=="Based on an Assumed Portion of Revenue") { ?> selected="selected" <? } ?> value="Based on an Assumed Portion of Revenue">Based on an Assumed Portion of Revenue</option>
+                                                <option <? if($data[0][method_of_operational_cost_established]=="Based on Performance of Comparable Enterprise(s)") { ?> selected="selected" <? } ?> value="Based on Performance of Comparable Enterprise(s)">Based on Performance of Comparable Enterprise(s)</option>
+                                                <option <? if($data[0][method_of_operational_cost_established]=="Other Method") { ?> selected="selected" <? } ?> value="Other Method">Other Method</option>
+                                            </select>
+										</div>
+									</div>
+                                    
+									<div class="control-group">
+										<label class="control-label">Investment</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Investment"  name="pval[investment]" id="name" value = "<?php echo $data[0]['investment']; ?>">
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">Account receive</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Account receive"  name="pval[account_receive]" id="name" value = "<?php echo $data[0]['account_receive']; ?>">
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">Inventory</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Inventory"  name="pval[inventory]" id="name" value = "<?php echo $data[0]['inventory']; ?>">
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">Other current assets</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Other current assets"  name="pval[other_current_assets]" id="name" value = "<?php echo $data[0]['other_current_assets']; ?>">
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">Tangible capital assets</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Tangible capital assets"  name="pval[tangible_capital_assets]" id="name" value = "<?php echo $data[0]['tangible_capital_assets']; ?>">
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">Intangible capital assets</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Intangible capital assets"  name="pval[intangible_capital_assets]" id="name" value = "<?php echo $data[0]['intangible_capital_assets']; ?>">
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">Depreciation amortization</label>
+										<div class="controls">
+											<input class="m-wrap" type="text" placeholder="Depreciation amortization"  name="pval[depreciation_amortization]" id="name" value = "<?php echo $data[0]['depreciation_amortization']; ?>">
+										</div>
+									</div> 
+                                                                                
+									<div class="control-group">
+										<label class="control-label">Transaction Recording</label>
+										<div class="controls">
+											<select name="pval[transaction_recording]" class="input_fld">
+                                                <option selected="selected" value="">Select One</option>
+                                                <option <? if($data[0][transaction_recording]=="daily") { ?> selected="selected" <? } ?> value="daily">Daily</option>
+                                                <option <? if($data[0][transaction_recording]=="weekly") { ?> selected="selected" <? } ?> value="weekly">Weekly</option>
+                                                <option <? if($data[0][transaction_recording]=="monthly") { ?> selected="selected" <? } ?> value="monthly">Monthly</option>
+                                                <option <? if($data[0][transaction_recording]=="quarterly") { ?> selected="selected" <? } ?> value="quarterly">Quarterly</option>
+                                                <option <? if($data[0][transaction_recording]=="annually") { ?> selected="selected" <? } ?> value="annually">Annually</option>
+                                            </select>
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">Financial Statement Prep / Update</label>
+										<div class="controls">
+											<select name="pval[finacial_statement]" class="input_fld">
+                                                <option selected="selected" value="">Select One</option>
+                                                <option <? if($data[0][finacial_statement]=="daily") { ?> selected="selected" <? } ?> value="daily">Daily</option>
+                                                <option <? if($data[0][finacial_statement]=="weekly") { ?> selected="selected" <? } ?> value="weekly">Weekly</option>
+                                                <option <? if($data[0][finacial_statement]=="monthly") { ?> selected="selected" <? } ?> value="monthly">Monthly</option>
+                                                <option <? if($data[0][finacial_statement]=="quarterly") { ?> selected="selected" <? } ?> value="quarterly">Quarterly</option>
+                                                <option <? if($data[0][finacial_statement]=="annually") { ?> selected="selected" <? } ?> value="annually">Annually</option>
+                                            </select>
+										</div>
+									</div> 
+                                    
+									<div class="control-group">
+										<label class="control-label">Budget Preparation / Update</label>
+										<div class="controls">
+											<select name="pval[budget]" class="input_fld">
+                                                <option selected="selected" value="">Select One</option>
+                                                <option <? if($data[0][budget]=="daily") { ?> selected="selected" <? } ?> value="daily">Daily</option>
+                                                <option <? if($data[0][budget]=="weekly") { ?> selected="selected" <? } ?> value="weekly">Weekly</option>
+                                                <option <? if($data[0][budget]=="monthly") { ?> selected="selected" <? } ?> value="monthly">Monthly</option>
+                                                <option <? if($data[0][budget]=="quarterly") { ?> selected="selected" <? } ?> value="quarterly">Quarterly</option>
+                                                <option <? if($data[0][budget]=="annually") { ?> selected="selected" <? } ?> value="annually">Annually</option>
+                                            </select>
+										</div>
+									</div> 
+                                    
+                                    
+									<div class="control-group">
+										<label class="control-label">Financial Status Review</label>
+										<div class="controls">
+											<select name="pval[status_review]" class="input_fld">
+                                                <option selected="selected" value="">Select One</option>
+                                                <option <? if($data[0][status_review]=="daily") { ?> selected="selected" <? } ?> value="daily">Daily</option>
+                                                <option <? if($data[0][status_review]=="weekly") { ?> selected="selected" <? } ?> value="weekly">Weekly</option>
+                                                <option <? if($data[0][status_review]=="monthly") { ?> selected="selected" <? } ?> value="monthly">Monthly</option>
+                                                <option <? if($data[0][status_review]=="quarterly") { ?> selected="selected" <? } ?> value="quarterly">Quarterly</option>
+                                                <option <? if($data[0][status_review]=="annually") { ?> selected="selected" <? } ?> value="annually">Annually</option>
+                                            </select>
+										</div>
+									</div> 
+                                                                                                         
+                                    <div class="control-group">
+										<label class="control-label">Financial projection<span class="required">*</span></label>
+										<div class="controls">
+											<textarea name="pval[company_financial_projection]" id="description	" cols="20" rows="5" style="width:80%; height:150px;"><?php echo stripslashes($data[0]['company_financial_projection']); ?></textarea> 
+										</div>
+									</div>
+                                    
+                                    <br />
+									<div class="control-group">
+										<label class="control-label">Status <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[status]" title="Select the Status!" >
+												<?php build_select_options($status_array, $pval['status']); ?>
+											</select>
+										</div>
+									</div>
+                                    
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Submit</button>
+									<?php if ($_GET[id]!='') { ?>
+										<input type="hidden" name="cid" id="cid" value="<?php echo $_GET['id']; ?>">
+										<input type="hidden" name="type" value="update">
+									<?php } else { ?>
+										<input type="hidden" name="type" value="add" />
+									<? } ?>
+										<button type="button" onClick="window.location='company.php'" class="btn">Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+
+<script>
+highlight_time_out();
+</script>
+<style>
+.control-group{
+	margin:7px 0;	
+}
+.form-horizontal .control-label{
+	width:175px;	
+}
+.direct_table td{ border:1px solid #ddd; width:10%; font-size:13px; padding:10px;}
+.direct_table input{
+	width:50px;	
+}
+.form-horizontal .controls {
+    margin-left: 185px;
+}
+.patenttable td{
+	border:1px solid #ccc;
+	padding:4px;
+	text-align:center;	
+}
+.patenttable input{
+	border:none;
+	box-shadow:none;	
+}
+</style>

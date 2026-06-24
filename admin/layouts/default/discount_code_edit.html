@@ -1,0 +1,133 @@
+
+	<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form id="discount_code_frm" action="discount_code.php" name="discount_code" method="post" class="form-horizontal" enctype="multipart/form-data">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										<?php if ($_GET[id]!='') { ?>
+										Product Details Updated Successfully!
+										<?php } else { ?>
+										Product Details Added Successfully!
+										<?php } ?>
+									</div>
+									<div class="alert alert-error1 hide">
+										Product Already Exists
+										<button class="close" data-dismiss="alert"></button>
+									</div>
+									
+									
+									
+									<div class="control-group">
+										<label class="control-label">Code<span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="text" placeholder="Discount Code"  name="pval[code]" id="code" value = "<?php echo $data[0]['code']; ?>"  maxlength="10" >
+										</div>
+									</div>
+									
+									<div class="control-group">	<label class="control-label">Discount Amount<span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="text" placeholder="Discount Amount"  name="pval[discount]" id="discount" value = "<?php echo $data[0]['discount']; ?>"  maxlength="10" >
+										</div>
+									</div>
+                                                                        
+
+                                    
+                                    <!--  <div class="control-group">
+										<label class="control-label"> Date <span class="required">*</span></label>
+										<div class="controls">
+											<input name="pval[date]" id="datepicker"  type="text" readonly="readonly" value="<?php echo $pdate; ?>" />
+										</div>
+									</div> -->
+                                    
+                                   
+                                
+									<div class="control-group">
+										<label class="control-label">Status <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[status]" title="Select the Status!" >
+												<?php build_select_options($status_array, $pval['status']); ?>
+											</select>
+										</div>
+									</div>
+                                    
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Submit</button>
+									<?php if ($_GET[id]!='') { ?>
+										<input type="hidden" name="id" id="id" value="<?php echo $_GET['id']; ?>">
+										<input type="hidden" name="type" value="update">
+									<?php } else { ?>
+										<input type="hidden" name="type" value="add" />
+									<?php } ?>
+										<button type="button" onClick="window.location='discount_code.php'" class="btn">Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+
+<script>
+highlight_time_out();
+</script>
+
+
+
+
+<style>
+.error_alert
+{
+	width:95%;
+	background-color:#F2DEDE;
+	border-color:#EED3D7;
+	color:#B94A48;
+	padding:8px 35px 8px 14px;
+	margin-bottom:20px;
+}
+</style>

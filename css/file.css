@@ -1,0 +1,93 @@
+.xxx{
+    color:#135270;
+    
+}
+.sia{
+    margin-top: 20%;
+}
+.button{
+    background-color: #5A678B;
+    border-radius: 7px;
+
+    color: #fff;
+}
+.aa{
+   background-color: rgba(19, 82, 112, 0.05);
+   color: #223771;
+   width: 100%;
+   margin-top:10px ;
+   margin-bottom: 10px;
+   border-radius: 8px;
+}
+.arun{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+margin: 10px;
+
+border-radius: 5px;
+}
+.mani{
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    
+    
+}
+.hh{
+
+    background-color: aqua;
+   
+}
+.yy{
+    display: flex;
+    flex-direction: column;
+
+    /* padding-left: 20px; */
+ 
+}
+.qqqq{
+    color: #135270;
+}
+.uu{
+    display: flex;
+    flex-direction: row;
+    padding-left: 20px;
+}
+.ww{
+    display: flex;
+    flex-direction: row;
+    padding-left: 18px;
+}
+.ppp input{
+ 
+  
+    border: 2px solid #223771
+}
+.vv{
+    background-color: #223771;
+    color: #fff;
+   width: 100%;
+    border-radius: 8px;
+}
+.kk{
+    
+    margin:20px;
+}
+.eee
+{
+    margin-left: 40px;
+    display: flex;
+    flex-direction: row;
+    color: #7B7B7B;
+}
+.tt{
+    display: flex;
+    flex-direction: row;
+    padding-left: 13px;
+}
+
+.ooo{
+    padding-left: 10px;
+    color: #7B7B7B;
+}

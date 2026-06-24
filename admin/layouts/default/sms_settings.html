@@ -1,0 +1,220 @@
+		<!-- BEGIN PAGE -->
+		<div class="page-content">
+			
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						
+						<?php include('includes/theme.php'); ?>
+						
+						<!-- END BEGIN STYLE CUSTOMIZER --> 
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							SMS Settings
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#">Settings</a>
+								<i class="icon-angle-right"></i>
+							</li>
+							<li><a href="#">SMS Settings</a></li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid profile">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+
+								<div class="">
+										<label class="control-label"><strong>Note : Phone numbers are comma seperated.</strong>
+										</label><br>
+										
+									</div>
+
+
+								<form id="sms_settings" action="sms_settings.php" method="post" class="form-horizontal">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										Settings Updated Successfully!
+									</div>
+
+									
+									
+
+									<div class="control-group">
+										<label class="control-label">Registration</label>
+										<div class="controls">
+											<input type="checkbox" <?php if($data_settings[0]['registration']==1) { ?> checked="checked" <?php } ?> name="pval[registration]" id="registration">
+											<input type="text" class="span6 m-wrap" name="pval[reg_no]" id="reg_no" onkeypress="return isNumberKey(event)"  value = "<?php echo $data_settings[0]['reg_no']; ?>"/>
+										</div>
+									</div>
+									<div class="control-group">
+										<label class="control-label">Test Payment </label>
+										<div class="controls">
+											<input type="checkbox" name="pval[payment]" id="payment"  <?php if($data_settings[0]['payment']==1) { ?> checked="checked" <?php } ?> >
+											<input type="text" name="pval[payment_no]" id="payment_no" class="span6 m-wrap" onkeypress="return isNumberKey(event)"   value = "<?php echo $data_settings[0]['payment_no']; ?>"/>
+										</div>
+									</div>
+
+									<div class="control-group">
+										<label class="control-label">Test Link Generation </label>
+										<div class="controls">
+											<input type="checkbox" name="pval[link_gen]" id="link_gen"  <?php if($data_settings[0]['link_gen']==1) { ?> checked="checked" <?php } ?> >
+											<input type="text" name="pval[link_gen_no]" id="link_gen_no" class="span6 m-wrap" onkeypress="return isNumberKey(event)"   value = "<?php echo $data_settings[0]['link_gen_no']; ?>"/>
+										</div>
+									</div>
+
+									<div class="control-group">
+										
+										<label class="control-label">Test Completed </label>
+										<div class="controls">
+										<input type="checkbox" name="pval[test_complete]" id="test_complete" <?php if($data_settings[0]['test_complete']==1) { ?> checked="checked" <?php } ?> >										
+										<input type="text" name="pval[test_complete_no]" id="test_complete_no" class="span6 m-wrap"  onkeypress="return isNumberKey(event)"  value = "<?php echo $data_settings[0]['test_complete_no']; ?>"/>
+										</div>
+									</div>
+									
+									
+									
+									<!--<div class="control-group">
+										<label class="control-label">Paypal Mail Id <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[paypal_payment_type]" id="paypal_payment_type" >
+												<option value="">Select</option>
+													<option <?php if($data_settings[0]['paypal_payment_type']==1) { ?> selected="selected" <?php } ?> value="1">Live Payment</option>
+													<option <?php if($data_settings[0]['paypal_payment_type']==2) { ?> selected="selected" <?php } ?> value="2">Sand Box Payment</option>
+												</select>
+										</div>
+									</div>-->
+									
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Save Changes</button>
+										<?php
+											if($data_settings[0]['id'] != ""){ ?>
+											<input type="hidden" name="type" value="update">	
+											<input type="hidden" name="id" value="<?php echo $data_settings[0]['id']; ?>">
+										<?php } else { ?>
+											<input type="hidden" name="type" value="add">	
+											<input type="hidden" name="id" value="">
+										<?php } ?>
+										<button type="button" onClick="window.location='sms_settings.php'" class="btn">Cancel</button>
+									</div>
+								</form><br><br>
+
+								<div class="">
+										<label class="control-label"><strong>Clients SMS Settings :</strong>
+										</label><br>
+										
+									</div>
+
+
+
+								<form id="sms_settings" action="sms_settings.php" method="post" class="form-horizontal">
+
+																	
+									<div class="control-group">
+										<label class="control-label">Registration</label>
+										<div class="controls">
+											<input type="checkbox" <?php if($data_settings_ins[0]['registration']==1) { ?> checked="checked" <?php } ?> name="pval[registration]" id="registration">
+											<input type="text" class="span6 m-wrap" name="pval[reg_no]" id="reg_no" onkeypress="return isNumberKey(event)"  value = "<?php echo $data_settings_ins[0]['reg_no']; ?>"/>
+										</div>
+									</div>
+									<div class="control-group">
+										<label class="control-label">Test Payment </label>
+										<div class="controls">
+											<input type="checkbox" name="pval[payment]" id="payment"  <?php if($data_settings_ins[0]['payment']==1) { ?> checked="checked" <?php } ?> >
+											<input type="text" name="pval[payment_no]" id="payment_no" class="span6 m-wrap" onkeypress="return isNumberKey(event)"   value = "<?php echo $data_settings_ins[0]['payment_no']; ?>"/>
+										</div>
+									</div>
+
+									<div class="control-group">
+										<label class="control-label">Test Link Generation </label>
+										<div class="controls">
+											<input type="checkbox" name="pval[link_gen]" id="link_gen"  <?php if($data_settings_ins[0]['link_gen']==1) { ?> checked="checked" <?php } ?> >
+											<input type="text" name="pval[link_gen_no]" id="link_gen_no" class="span6 m-wrap" onkeypress="return isNumberKey(event)"   value = "<?php echo $data_settings_ins[0]['link_gen_no']; ?>"/>
+										</div>
+									</div>
+
+									<div class="control-group">
+										
+										<label class="control-label">Test Completed </label>
+										<div class="controls">
+										<input type="checkbox" name="pval[test_complete]" id="test_complete" <?php if($data_settings_ins[0]['test_complete']==1) { ?> checked="checked" <?php } ?> >										
+										<input type="text" name="pval[test_complete_no]" id="test_complete_no" class="span6 m-wrap"  onkeypress="return isNumberKey(event)"  value = "<?php echo $data_settings_ins[0]['test_complete_no']; ?>"/>
+										</div>
+									</div>
+									
+									
+									
+									<!--<div class="control-group">
+										<label class="control-label">Paypal Mail Id <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[paypal_payment_type]" id="paypal_payment_type" >
+												<option value="">Select</option>
+													<option <?php if($data_settings_ins[0]['paypal_payment_type']==1) { ?> selected="selected" <?php } ?> value="1">Live Payment</option>
+													<option <?php if($data_settings_ins[0]['paypal_payment_type']==2) { ?> selected="selected" <?php } ?> value="2">Sand Box Payment</option>
+												</select>
+										</div>
+									</div>-->
+									
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Save Changes</button>
+										<?php
+											if($data_settings_ins[0]['id'] != ""){ ?>
+											<input type="hidden" name="type" value="update">	
+											<input type="hidden" name="id" value="<?php echo $data_settings_ins[0]['id']; ?>">
+										<?php } else { ?>
+											<input type="hidden" name="type" value="add">	
+											<input type="hidden" name="id" value="">
+										<?php } ?>
+										<button type="button" onClick="window.location='sms_settings.php'" class="btn">Cancel</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				<!-- END PAGE CONTENT-->
+			</div>
+			<!-- END PAGE CONTAINER--> 
+		</div>
+		<!-- END PAGE -->    
+	</div>
+	<!-- END CONTAINER -->
+	<script type="text/javascript">
+		function isNumberKey(evt) {
+   var theEvent = evt || window.event;
+   var key = theEvent.keyCode || theEvent.which;            
+   var keyCode = key;
+   key = String.fromCharCode(key);          
+   if (key.length == 0) return;
+   var regex = /^[0-9.,\b]+$/;            
+   if(keyCode == 188 || keyCode == 190){
+      return;
+   }else{
+      if (!regex.test(key)) {
+         theEvent.returnValue = false;                
+         if (theEvent.preventDefault) theEvent.preventDefault();
+      }
+    }    
+ }
+	</script>

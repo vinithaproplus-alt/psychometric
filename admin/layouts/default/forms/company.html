@@ -1,0 +1,150 @@
+		<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+								<i class="icon-angle-right"></i>
+							</li>
+							<li><a href="#"><?php echo ucfirst(str_replace('_',' ',$module_name)); ?></a></li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN SAMPLE FORM PORTLET-->   
+						<div class="portlet box blue">
+							<div class="portlet-title">
+								<div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+								<div class="tools">
+									<a href="javascript:;" class="collapse"></a>
+									<a href="javascript:;" class="reload"></a>
+									<a href="javascript:;" class="remove"></a>
+								</div>
+							</div>
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form action="#" class="form-horizontal">
+								
+									<?php if($pval['name']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Name</b></label>
+										<div class="controls">
+											<?=ucfirst($pval['name'])?>                       
+										</div>
+									</div>
+									<? } ?>
+									
+                                    <?php if($pval['logo']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Logo</b></label>
+										<div class="controls">
+											<img src="../upload_files/company_logo/<?=$pval['logo']?>" width="100" />                       
+										</div>
+									</div>
+									<? } ?>
+								
+                                    
+                                    <?php if($pval['company_gen_description']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Description</b></label>
+										<div class="controls" style="margin-left: 290px;">
+											<?=$pval['company_gen_description']?>                       
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['industry']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Industry</b></label>
+										<div class="controls">
+											<?=$pval['industry']?>                       
+										</div>
+									</div>
+									<? } ?>
+									
+									
+									<?php if($pval['funding_goal']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Goal of funding</b></label>
+										<div class="controls" style="color:#0199e5; font-size:18px; font-weight:bold">
+										$<?=$pval['funding_goal']?>
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['website']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Website</b></label>
+										<div class="controls">
+                                        <?=$pval['website']?>
+											<!--<?=$pval['date']?>-->                    
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['date_of_create']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Date of Created</b></label>
+										<div class="controls">
+										<?$date = main::explode_fun($pval['date_of_create']); echo $display_date = $date[2].' / '.$date[1].' / '.$date[0];?>
+											<!--<?=$pval['date']?>-->                    
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['end_date']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Date of End</b></label>
+										<div class="controls">
+										<?$date = main::explode_fun($pval['end_date']); echo $display_date = $date[2].' / '.$date[1].' / '.$date[0];?>
+											<!--<?=$pval['date']?>-->                    
+										</div>
+									</div>
+									<? } ?>
+									
+																		
+									<div class="form-actions" style="padding-left:290px;">
+										<button type="button" onclick="window.location='company.php'" class="btn green"><i class="icon-long-arrow-left"></i> Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->  
+							</div>
+						</div>
+						<!-- END SAMPLE FORM PORTLET-->
+					</div>
+				</div>
+				
+					
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+<style>
+.control-group{
+	margin:7px 0;	
+}
+</style>

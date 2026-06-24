@@ -1,0 +1,149 @@
+	<!-- BEGIN CONTAINER -->
+		<div id="content_div">
+		<!-- BEGIN PAGE -->
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->        
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					
+					<div class="span12">
+						<!-- BEGIN EXAMPLE TABLE PORTLET-->
+						<div class="portlet box blue">
+							<div class="portlet-title">
+								<div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+								<div class="tools">
+									<a href="javascript:;" class="collapse"></a>
+									<a href="javascript:;" class="reload"></a>
+									<a href="javascript:;" class="remove"></a>
+								</div>
+							</div>
+							<div class="portlet-body">
+								<div class="table-toolbar">
+								</div>
+								
+								<div class="table_responsive">
+								
+								<!--<form method="get">
+								<table width="50%" align="center">
+									<tr>
+								      <td colspan="2"><input type="text" name="search_term" class="span15 m-wrap" value="<?=$_GET['search_term']?>"/></td>
+								      <td width="15%" align="right" style="border:none;"><input class="btn blue" type="submit" value="Search"></td>
+									  <td width="13%" align="right" style="border:none;"><input class="btn" type="button" value="Cancel" onclick="window.location='users.php'"></td>
+								  </tr>
+								</table>
+								</form>-->
+								
+								
+								<table class="table table-striped table-hover table-bordered" id="sample_editable_1">
+									<thead>
+										<tr>
+											<th>S.No</th>
+											<th>Name</th>
+											<th>E-mail</th>
+											<th>Phone Number</th>
+											<th>Date</th>
+											<th>Status</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+									
+						<?php
+							if(count($data) > 0) {
+								$k=1;
+								foreach ($data as $key => $item) {
+							
+									$highlight_row_id = ($item['id'] == $uval['id']) ? 'show_highlight' : $item['id'];
+									$status_img = ($item['status'] == 1) ? 'active_icn' : 'inactive_icn';
+									$meny_type = ($item['menu_type'] == 1) ? 'Top Menu' : 'Left Menu';
+									$change_status = ($item['status'] == 1) ? 0 : 1;
+									$content = (strlen($item['content']) > 1000) ? substr($item['content'], 0, 1000)."..." : $item['content'] ;
+									
+								?>	
+										<tr >
+											<td><?php echo $seriol_no++; ?></td>
+											<td><?php echo strip_tags(ucfirst($item['name'])); ?></td>
+											<td><?php echo strip_tags($item['email']); ?></td>
+											<td><?php echo strip_tags($item['phone']); ?></td>
+											<td><?php echo strip_tags($item['date']); ?>
+                                            <!--<? $date = main::explode_fun($item['date']); echo $display_date = $date[2].' / '.$date[1].' / '.$date[0]; ?>-->
+                                            </td>
+											<td class="center">
+											<div id="status_div<?php echo $item['id']; ?>"> 
+							<a href="javascript:;" onclick="change_status('status_div<?php echo $item['id']; ?>', '<?php echo $module_name; ?>', <?php echo $item['id']; ?>, <?php echo $change_status; ?>);" title="click here to <?php echo $item['status_text']; ?>" style="text-decoration:none;" >
+							<?php if($item['status']==1) { ?>
+							<span class="label label-success"><b>Approved</b></span>
+							<? } else { ?>
+							<span class="label label-inverse">Blocked</span>
+							<? } ?></a></div>
+											
+											</td>
+											<td><a href="javascript:;" onclick="edit_function('content_div', '<?php echo $module_name; ?>', '<?php echo $item['id']; ?>', '<?php echo $page_no; ?>')" class="btn purple" ><i class="icon-zoom-in"></i> View</a> <a href="javascript:;" onclick="delete_function('content_div', '<?php echo $module_name; ?>', '<?php echo $item['id']; ?>','<?php echo $page_no; ?>');" class="btn red"><i class="icon-trash"></i> Delete</a>
+                                            </td>
+										</tr>
+										
+							<? $k++; } } else { ?>
+										<tr>
+											<td height="40" colspan="9" style="text-align:center; padding-top:25px;">
+											<h2 style="font-size:14px; font-weight:100">Not yet to add <?php echo str_replace('_',' ',$module_name); ?> details</h2></td>
+										</tr>
+					
+								<? } ?>											
+										
+									</tbody>
+								</table>
+								</div>
+								
+								
+						<?php
+								if(count($data) > 0) { ?>
+									<div class="box-header well" style="padding:10px;">
+									<table width="100%">
+									<tr>
+									<td>&nbsp;</td>
+									<td><?php if(count($data) > 0) { include ADMIN_LAYOUT_PATH . 'common/paging.html'; } ?></td>
+									</tr>
+									</table>			
+									
+									</div>
+						<? } ?>			
+															
+							</div>
+						</div>
+						<!-- END EXAMPLE TABLE PORTLET-->
+					</div>
+				</div>
+				</div>
+				<!-- END PAGE CONTENT -->
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->
+	</div>
+	<!-- END CONTAINER -->
+
