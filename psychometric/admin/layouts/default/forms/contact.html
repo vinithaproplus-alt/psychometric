@@ -1,0 +1,118 @@
+		<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+								<i class="icon-angle-right"></i>
+							</li>
+							<li><a href="#"><?php echo ucfirst(str_replace('_',' ',$module_name)); ?></a></li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN SAMPLE FORM PORTLET-->   
+						<div class="portlet box blue">
+							<div class="portlet-title">
+								<div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+								<div class="tools">
+									<a href="javascript:;" class="collapse"></a>
+									<a href="javascript:;" class="reload"></a>
+									<a href="javascript:;" class="remove"></a>
+								</div>
+							</div>
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form action="#" class="form-horizontal">
+								
+								
+									<?php if($pval['name']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Name</b></label>
+										<div class="controls">
+											<?=$pval['name']?>                       
+										</div>
+									</div>
+									<? } ?>
+                                    
+                                   
+									
+									<?php if($pval['email']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>E-mail</b></label>
+										<div class="controls">
+										<?=$pval['email']?>
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['phone']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Phone</b></label>
+										<div class="controls">
+										<?=$pval['phone']?>
+										</div>
+									</div>
+									<? } ?>
+									
+									<?php if($pval['message']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Message</b></label>
+										<div class="controls">
+                                        <?=$pval['message']?>
+											<!--<?=$pval['date']?>-->                    
+										</div>
+									</div>
+									<? } ?>
+                                    
+									<?php if($pval['date']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Date</b></label>
+										<div class="controls">
+										<!--<?$date = main::explode_fun($pval['date']); $display_date = $date[2].' / '.$date[1].' / '.$date[0];?>-->
+											<?=$pval['date']?>                    
+										</div>
+									</div>
+									<? } ?>
+									
+																		
+									<div class="form-actions" style="padding-left:290px;">
+										<button type="button" onclick="window.location='contact.php'" class="btn green"><i class="icon-long-arrow-left"></i> Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->  
+							</div>
+						</div>
+						<!-- END SAMPLE FORM PORTLET-->
+					</div>
+				</div>
+				
+					
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->

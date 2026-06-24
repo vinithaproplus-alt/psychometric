@@ -1,0 +1,126 @@
+		<!-- BEGIN PAGE -->
+		<div class="page-content">
+			
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						
+						<?php include('includes/theme.php'); ?>
+						
+						<!-- END BEGIN STYLE CUSTOMIZER --> 
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							General Settings
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#">Settings</a>
+								<i class="icon-angle-right"></i>
+							</li>
+							<li><a href="#">General Settings</a></li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid profile">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form id="general_settings" action="general_settings.php" method="post" class="form-horizontal">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										Settings Updated Successfully!
+									</div>
+									<div class="control-group">
+										<label class="control-label">Website Name <span class="required">*</span></label>
+										<div class="controls">
+											<input type="text" placeholder="Website Name" name="pval[website_name]" id="website_name" class="span6 m-wrap"  value = "<?php echo stripslashes(strip_tags($data_settings[0]['website_name'])); ?>"/>
+										</div>
+									</div>
+									<div class="control-group">
+										<label class="control-label">Url <span class="required">*</span></label>
+										<div class="controls">
+											<input type="text" placeholder="Website Url" class="span6 m-wrap" name="pval[url]" id="url"  value = "<?php echo stripslashes(strip_tags($data_settings[0]['url'])); ?>"/>
+										</div>
+									</div>
+
+									<!--<div class="control-group">
+										<label class="control-label">From Email <span class="required">*</span></label>
+										<div class="controls">
+											<input type="text" placeholder="From Email" class="span6 m-wrap" name="pval[from_email]" id="from_email"  value = "<?php echo stripslashes(strip_tags($data_settings[0]['from_email'])); ?>"/>
+										</div>
+									</div>
+									<div class="control-group">
+										<label class="control-label">BCC Mail </label>
+										<div class="controls">
+											<input type="text" placeholder="BCC Mail" name="pval[bcc_mail]" id="bcc_mail" class="span6 m-wrap"  value = "<?php echo stripslashes(strip_tags($data_settings[0]['bcc_mail'])); ?>"/>
+										</div>
+									</div>
+
+									<div class="control-group">
+										<label class="control-label">Admin Mail Id <span class="required">*</span></label>
+										<div class="controls">
+											<input type="text" name="pval[admin_mail_id]" id="admin_mail_id" placeholder="Admin Mail Id" class="span6 m-wrap"  value = "<?php echo stripslashes(strip_tags($data_settings[0]['admin_mail_id'])); ?>"/>
+										</div>
+									</div>-->
+									
+									<div class="control-group">
+										<label class="control-label">Paypal Mail Id <span class="required">*</span></label>
+										<div class="controls">
+											<input type="text" name="pval[paypal_email]" id="paypal_email" placeholder="Paypal Mail Id" class="span6 m-wrap"  value = "<?php echo stripslashes(strip_tags($data_settings[0]['paypal_email'])); ?>"/>
+										</div>
+									</div>
+									
+									<!--<div class="control-group">
+										<label class="control-label">Paypal Mail Id <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[paypal_payment_type]" id="paypal_payment_type" >
+												<option value="">Select</option>
+													<option <?php if($data_settings[0]['paypal_payment_type']==1) { ?> selected="selected" <?php } ?> value="1">Live Payment</option>
+													<option <?php if($data_settings[0]['paypal_payment_type']==2) { ?> selected="selected" <?php } ?> value="2">Sand Box Payment</option>
+												</select>
+										</div>
+									</div>-->
+									
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Save Changes</button>
+										<?php
+											if($data_settings[0]['id'] != ""){ ?>
+											<input type="hidden" name="type" value="update">	
+											<input type="hidden" name="id" value="<?php echo $data_settings[0]['id']; ?>">
+										<?php } else { ?>
+											<input type="hidden" name="type" value="add">	
+											<input type="hidden" name="id" value="">
+										<?php } ?>
+										<button type="button" onClick="window.location='general_settings.php'" class="btn">Cancel</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				<!-- END PAGE CONTENT-->
+			</div>
+			<!-- END PAGE CONTAINER--> 
+		</div>
+		<!-- END PAGE -->    
+	</div>
+	<!-- END CONTAINER -->

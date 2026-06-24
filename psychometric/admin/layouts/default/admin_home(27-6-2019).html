@@ -1,0 +1,277 @@
+<style type="text/css">
+.card{
+    height:200px;
+}
+.card.blue {
+    background-color: #3598dc;
+}
+.card.red {
+    background-color: #e7505a;
+}
+.card.violet {
+    background-color: #8E44AD;
+}
+.card .details {
+   
+}
+.font-light {
+    padding-top: 25px;
+    text-align: right;
+    margin-right: 30px;
+    font-size: 34px;
+    line-height: 36px;
+    margin-bottom: 0;
+    font-weight: 300;
+    color: #FFF;
+}
+.text-muted {
+	padding-top: 0px;
+    text-align: right;
+    margin-right: 30px;
+    font-size: 14px;
+    line-height: 36px;
+    margin-bottom: 0;
+    font-weight: 300;
+    color: #FFF;
+}
+
+</style>
+
+<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+
+		<!-- BEGIN PAGE -->
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->
+				
+				<!-- END PAGE HEADER-->
+				<div id="dashboard">
+
+					<div class="row">
+  <div class="span9">
+   
+    <div class="row">
+      <div class="span3">
+      	<div class="card blue">
+                            <div class="card-body">
+                                <div class="d-flex flex-row">
+                                    <div class="round round-lg align-self-center round-info"><i class="ti-wallet"></i></div>
+                                    <div class="m-l-10 align-self-center">
+                                        <h3 class="m-b-0 font-light">
+
+                                        <?php
+
+							if(count($data) > 0) {
+								$k=1;
+								foreach ($data as $key => $item) {
+
+								if($item['date']==date('Y-m-d')) {
+
+								$totalprice[]=$item['price'];
+							}
+							}
+						} ?>
+
+							<i class="fa fa-inr"></i>
+ <?=array_sum($totalprice);?> </h3>
+                                        <h5 class="text-muted m-b-0">Today's Test Revenue</h5></div>
+                                </div>
+                            </div>
+                        </div>
+      </div>
+        <div class="span3">
+      	<div class="card red">
+                            <div class="card-body">
+                                <div class="d-flex flex-row">
+                                    <div class="round round-lg align-self-center round-info"><i class="ti-wallet"></i></div>
+                                    <div class="m-l-10 align-self-center">
+                                        <h3 class="m-b-0 font-light">
+
+                                        <?php
+
+							if(count($data) > 0) {
+								$k=1;
+								foreach ($data as $key => $item) {
+
+								$totalprice[]=$item['price'];
+							}
+						} ?>
+
+							<i class="fa fa-inr"></i>
+ <?=array_sum($totalprice);?> </h3>
+                                        <h5 class="text-muted m-b-0">Total Test Revenue</h5></div>
+                                </div>
+                            </div>
+                        </div>
+      </div>
+      <div class="span3">
+      	
+      	<div class="card violet">
+                            <div class="card-body">
+                                <div class="d-flex flex-row">
+                                    <div class="round round-lg align-self-center round-info"><i class="ti-wallet"></i></div>
+                                    <div class="m-l-10 align-self-center">
+
+                                    	<?php
+
+$link_details=Login::test_links();
+$api_test_completed_count=1;
+
+						foreach ($link_details as $key1 => $item1) {
+
+							
+						if($item1['test_code']!="CP1" && $item1['test_code']!="CD" && $item1['test_code']!="CO" && $item1['test_code']!="AP" && $item1['test_code']!="IP" && $item1['test_code']!="IN" && $item1['test_code']!="EGO" && $item1['test_code']!="LP" && $item1['test_code']!="INJ" && $item1['test_code']!="DR" && $item1['test_code']!="KLS" && $item1['test_code']!="HM" && $item1['test_code']!="MII" && $item1['test_code']!="VAK" && $item1['test_code']!="VAK-ADULT") {
+
+$curl = curl_init();
+ curl_setopt_array($curl, array(
+ CURLOPT_URL => "http://api.onlinepsychometrictest.com/test_status",
+ CURLOPT_RETURNTRANSFER => true,
+ CURLOPT_ENCODING => "",
+ CURLOPT_MAXREDIRS => 10,
+ CURLOPT_TIMEOUT => 30,
+ CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+ CURLOPT_CUSTOMREQUEST => "POST",
+ CURLOPT_POSTFIELDS =>
+"secretCode=F3M4ZN8MUQGJ0LNUS2YG&inviteCode=".$item1['invite_code']."",
+ CURLOPT_HTTPHEADER => array(
+ "cache-control: no-cache",
+ "content-type: application/x-www-form-urlencoded",
+ "postman-token: 6685a8ee-c678-4609-c478-4ed40d25d996"
+ ),
+));
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+
+
+$api_data_res = json_decode($response,true);
+
+
+if($api_data_res['response']=="TEST_COMPLETED") {
+$api_test_completed_count++;
+}
+}
+}
+$test_total_site=Login::total_test();
+$ftest_total_site=1;
+foreach ($test_total_site as $key => $item) {
+
+$test_details=Login::test_details($item['test_id']);
+
+
+$check_test_sql="SELECT * FROM test_score_pref WHERE test_id='".$test_details[0]['test_code']."' AND user_id='".$item['user_id']."'  ";
+$check_test_query=$app->getrows($check_test_sql);
+$check_test_row=count($check_test_query); 
+
+if($test_details[0]['test_code']=="CP1") {
+
+$total_question_sql = "SELECT id,question FROM pref_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+
+}
+ if($test_details[0]['test_code']=="CD") {
+$total_question_sql = "SELECT id,question FROM carrer_drivers_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+} 
+if($test_details[0]['test_code']=="CO") { 
+  $total_question_sql = "SELECT id,question FROM orientation_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+} 
+if($test_details[0]['test_code']=="AP") { 
+$total_question_sql = "SELECT id,question FROM acquired_personality WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+} 
+if($test_details[0]['test_code']=="IP") { 
+  $total_question_sql = "SELECT id,question FROM inherent_personality_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+} 
+if($test_details[0]['test_code']=="IN") { 
+$total_question_sql = "SELECT id,question FROM interpersonal_needs_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+}
+if($test_details[0]['test_code']=="EGO") { 
+$total_question_sql = "SELECT id,question FROM egogram_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="LP") { 
+$total_question_sql = "SELECT id,question FROM life_position_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="INJ") { 
+$total_question_sql = "SELECT id,question FROM injunctions_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="DR") { 
+$total_question_sql = "SELECT id,question FROM drivers_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=mysqli_num_rows($total_question_query);
+}
+if($test_details[0]['test_code']=="KLS") { 
+$total_question_sql = "SELECT id,question FROM kolb_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="HM") { 
+$total_question_sql = "SELECT id,question FROM honey_mumford_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="MII") { 
+$total_question_sql = "SELECT id,question FROM multiple_intelligence_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="VAK-ADULT") { 
+$total_question_sql = "SELECT id,question FROM vak_adult_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="VAK") { 
+$total_question_sql = "SELECT id,question FROM vak_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+
+
+ if($check_test_row==$total_question_row) { 
+ $ftest_total_site++;
+ }
+}
+$total_test_count=$ftest_total_site+$api_test_completed_count;
+?>
+
+                                        <h3 class="m-b-0 font-light"><?=$total_test_count?></h3>
+                                        <h5 class="text-muted m-b-0">Total Test Completed</h5></div>
+                                </div>
+                            </div>
+                        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+					
+
+	
+					
+					
+					
+					
+				</div>
+			</div>
+			<!-- END PAGE CONTAINER-->    
+		</div>
+		<!-- END PAGE -->
+	</div>
+	<!-- END CONTAINER -->

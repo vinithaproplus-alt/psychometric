@@ -1,0 +1,161 @@
+		<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+								<i class="icon-angle-right"></i>
+							</li>
+							<li><a href="#"><?php echo ucfirst(str_replace('_',' ',$module_name)); ?></a></li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN SAMPLE FORM PORTLET-->   
+						<div class="portlet box blue">
+							<div class="portlet-title">
+								<div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+								<div class="tools">
+									<a href="javascript:;" class="collapse"></a>
+									<a href="javascript:;" class="reload"></a>
+									<a href="javascript:;" class="remove"></a>
+								</div>
+							</div>
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form action="#" class="form-horizontal">
+								
+								
+									<?php if($pval['order_id']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Order ID</b></label>
+										<div class="controls">
+											<?=$pval['order_id']?>                       
+										</div>
+									</div>
+									<?php } ?>
+                                    
+                                    <?php if($pval['user_id']!='') { 
+                                    $user_details=user_details($pval['user_id']); ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>First Name</b></label>
+										<div class="controls">
+											<?php echo ucfirst($user_details[0][first_name]);?>                       
+										</div>
+									</div>
+									<?php } ?>
+
+
+									<?php if($pval['user_id']!='') { 
+                                    $user_details=user_details($pval['user_id']); ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Last Name</b></label>
+										<div class="controls">
+											<?php echo ucfirst($user_details[0][last_name]);?>                       
+										</div>
+									</div>
+									<?php } ?>
+									
+									<?php if($pval['user_id']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>E-mail</b></label>
+										<div class="controls">
+										<?php echo $user_details[0]['email']; ?>
+										</div>
+									</div>
+									<?php } ?>
+									
+									
+                                    
+                                    <?php if($pval['test_code']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Test Code</b></label>
+										<div class="controls">
+                                        <?=$pval['test_code']?>
+										</div>
+									</div>
+									<?php } ?>
+                                    
+                                   
+									<?php if($pval['price']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Price</b></label>
+										<div class="controls">
+										₹ <?=$pval['price']?>
+										</div>
+									</div>
+									<?php } ?>
+
+
+
+									<?php if($pval['link']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Link</b></label>
+										<div class="controls">
+										<?=$pval['link']?>
+										</div>
+									</div>
+									<?php } ?>
+
+
+									<?php if($pval['date']!='') { ?>
+									<div class="control-group">
+										<label class="control-label" style="width:290px; text-align:left;"><b>Date</b></label>
+										<div class="controls">
+										<?=$pval['date']?>
+										</div>
+									</div>
+									<?php } ?>
+									
+									
+									
+																		
+									<div class="form-actions" style="padding-left:290px;">
+										<button type="button" onclick="window.location='payment_list.php'" class="btn green"><i class="icon-long-arrow-left"></i> Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->  
+							</div>
+						</div>
+						<!-- END SAMPLE FORM PORTLET-->
+					</div>
+				</div>
+				
+					
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+	<style>
+	.form-horizontal .control-group {
+    margin-bottom: 15px !important;
+}
+.control-label {  width: 280px !important; }
+.form-horizontal .controls {
+    margin-top: 7px !important;
+}
+</style>

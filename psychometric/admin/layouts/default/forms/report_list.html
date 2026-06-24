@@ -1,0 +1,249 @@
+		<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+								<i class="icon-angle-right"></i>
+							</li>
+							<li><a href="#"><?php echo ucfirst(str_replace('_',' ',$module_name)); ?></a></li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN SAMPLE FORM PORTLET-->   
+						<div class="portlet box blue">
+							<div class="portlet-title">
+								<div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+								<div class="tools">
+									<a href="javascript:;" class="collapse"></a>
+									<a href="javascript:;" class="reload"></a>
+									<a href="javascript:;" class="remove"></a>
+								</div>
+							</div>
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								
+
+
+
+								<div class="rTable table table-striped table-hover table-bordered">
+
+
+     <?php
+
+            $csql="SELECT * FROM pref_questions WHERE category='R' ";
+            $cquery=$app->getrows($csql);
+
+
+            $csql1="SELECT * FROM pref_questions WHERE category='I' ";
+            $cquery1=$app->getrows($csql1);
+
+             $csql2="SELECT * FROM pref_questions WHERE category='A' ";
+            $cquery2=$app->getrows($csql2);
+
+
+             $csql3="SELECT * FROM pref_questions WHERE category='S' ";
+            $cquery3=$app->getrows($csql3);
+
+
+             $csql4="SELECT * FROM pref_questions WHERE category='E' ";
+            $cquery4=$app->getrows($csql4);
+
+
+             $csql5="SELECT * FROM pref_questions WHERE category='C' ";
+             $cquery5=$app->getrows($csql5);
+
+            ?>
+
+   <div class="rTableRow">  
+
+   <div class="rTableHead"><strong>R</strong></div>              
+
+   <?php foreach ($cquery as $key => $item) { 
+
+            $score_sql="SELECT * FROM test_score_pref WHERE test_id='CP1' AND qid='".$item['id']."' ";
+            $score_query=$app->getrows($score_sql);
+            $total_score[]=$score_query[0]['score'];
+
+            ?>
+
+    <div class="rTableCell"><?=$score_query[0]['score']?></div>
+
+     <?php } ?>
+     <div class="rTableCell test-result-div"><?php echo array_sum($total_score); ?></div>
+
+      </div>
+  
+
+       <div class="rTableRow">
+
+        <div class="rTableHead"><strong>I</strong></div>  
+
+
+     <?php foreach ($cquery1 as $key1 => $item1) { 
+
+            $score_sql1="SELECT * FROM test_score_pref WHERE test_id='CP1' AND qid='".$item1['id']."' ";
+            $score_query1=$app->getrows($score_sql1);
+            $total_score1[]=$score_query1[0]['score']; 
+            ?>
+
+    <div class="rTableCell"><?=$score_query1[0]['score']?></div>
+ 
+     <?php } ?>
+
+     <div class="rTableCell test-result-div"><?php echo array_sum($total_score1); ?></div>
+  </div>
+
+
+   <div class="rTableRow">
+
+        <div class="rTableHead"><strong>A</strong></div>  
+
+
+     <?php  foreach ($cquery2 as $key2 => $item2) { 
+
+
+            $score_sql2="SELECT * FROM test_score_pref WHERE test_id='CP1' AND qid='".$item2['id']."' ";
+            $score_query2=$app->getrows($score_sql2);
+            $total_score2[]=$score_query2[0]['score'];   ?>
+
+    <div class="rTableCell"><?=$score_query2[0]['score']?></div>
+ 
+     <?php } ?>
+     <div class="rTableCell test-result-div"><?php echo array_sum($total_score2); ?></div>
+  </div>
+
+
+
+   <div class="rTableRow">
+
+        <div class="rTableHead"><strong>S</strong></div>  
+
+
+     <?php  foreach ($cquery3 as $key3 => $item3) { 
+
+            $score_sql3="SELECT * FROM test_score_pref WHERE test_id='CP1' AND qid='".$item3['id']."' ";
+            $score_query3=$app->getrows($score_sql3);
+            $total_score3[]=$score_query3[0]['score'];   ?>
+
+    <div class="rTableCell"><?=$score_query3[0]['score']?></div>
+ 
+     <?php } ?>
+     <div class="rTableCell test-result-div"><?php echo array_sum($total_score3); ?></div>
+  </div>
+
+
+   <div class="rTableRow">
+
+        <div class="rTableHead"><strong>E</strong></div>  
+
+
+     <?php  foreach ($cquery4 as $key4=> $item4) { 
+
+            $score_sql4="SELECT * FROM test_score_pref WHERE test_id='CP1' AND qid='".$item4['id']."' ";
+            $score_query4=$app->getrows($score_sql4);
+            $total_score4[]=$score_query4[0]['score'];   ?>
+
+    <div class="rTableCell"><?=$score_query4[0]['score']?></div>
+ 
+     <?php } ?>
+     <div class="rTableCell test-result-div"><?php echo array_sum($total_score4); ?></div>
+  </div>
+
+
+   <div class="rTableRow">
+
+        <div class="rTableHead"><strong>C</strong></div>  
+
+
+     <?php  foreach ($cquery5 as $key5 => $item5) { 
+
+            $score_sql5="SELECT * FROM test_score_pref WHERE test_id='CP1' AND qid='".$item5['id']."' ";
+            $score_query5=$app->getrows($score_sql5);
+            $total_score5[]=$score_query5[0]['score'];  ?>
+
+    <div class="rTableCell"><?=$score_query5[0]['score']?></div>
+ 
+     <?php } ?>
+     <div class="rTableCell test-result-div"><?php echo array_sum($total_score5); ?></div>
+  </div>
+  
+ </div>
+
+
+
+								<!-- END FORM-->  
+							</div>
+						</div>
+						<!-- END SAMPLE FORM PORTLET-->
+					</div>
+				</div>
+				
+					
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+	<style>
+	.form-horizontal .control-group {
+    margin-bottom: 15px !important;
+}
+.control-label {  width: 280px !important; }
+.form-horizontal .controls {
+    margin-top: 7px !important;
+}
+.rTable {
+    display: table;
+    width: 100%;
+}
+.rTableRow {
+    display: table-row;
+}
+.rTableHeading {
+    display: table-header-group;
+    background-color: #ddd;
+}
+.rTableCell, .rTableHead {
+    display: table-cell;
+    padding: 3px 10px;
+    border: 1px solid #999999;
+}
+.rTableHeading {
+    display: table-header-group;
+    background-color: #ddd;
+    font-weight: bold;
+}
+.rTableFoot {
+    display: table-footer-group;
+    font-weight: bold;
+    background-color: #ddd;
+}
+.rTableBody {
+    display: table-row-group;
+}
+</style>

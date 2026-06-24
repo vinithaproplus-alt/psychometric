@@ -1,0 +1,145 @@
+<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							Send Links
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								Send Links
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+
+
+<?php if ($_GET[msg]=='upload') { ?>
+				<div class="alert alert-success">
+										<button class="close" data-dismiss="alert"></button>
+										User created successfully. Now generate test link for users. <a href="client_generate_link.php">Click Here</a>
+									</div>
+				<?php } ?>
+				
+
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+
+
+								<!-- BEGIN FORM-->
+								<form id="linkform" name="linkform" action="client_create_user.php" method="post" class="form-horizontal" enctype="multipart/form-data">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										<?php if ($_GET[id]!='') { ?>
+										New News Letter Group Details Updated Successfully!
+										<?php } else { ?>
+										New News Letter Group Details Added Successfully!
+										<?php } ?>
+
+
+										
+										
+									</div>
+									<div id="category_exists"  class="alert alert-error1 hide">
+										<button class="close" data-dismiss="alert"></button>
+										News Letter Group Already Exists.
+									</div>
+
+
+
+									
+									<div class="control-group">
+										<label class="control-label"> Create Users <span class="required">*</span></label>
+										<div class="controls">
+											<input type="file" name="image" id="image" required size="150" onchange="validate_file(this.value)">
+											
+											<p class="help-block">Only CSV File Import.</p>
+											
+										</div>
+									</div>
+
+
+
+									<div class="control-group">
+										<label class="control-label"> Create group <span class="required">*</span></label>
+										<div class="controls">
+											<input type="text" name="group_id" id="group_id">											
+										</div>
+									</div>
+									
+
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Submit</button>
+										<input type="hidden" name="type" value="upload" />
+										
+										<button type="button" onClick="window.location='list_test.php'" class="btn">Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+<script type="text/javascript">
+
+	function validate_file() {
+    var filename=document.getElementById('file').value;
+    var extension=filename.substr(filename.lastIndexOf('.')+1).toLowerCase();
+    //alert(extension);
+    if(extension=='csv' || extension=='xls') {
+        return true;
+    } else {
+        alert('Invalid File:Please Upload CSV File');
+        return false;
+    }
+}
+
+	function select_user(email) {
+
+		document.getElementById('email').value=email;
+
+	}
+
+</script>
+<style>
+.error_alert
+{
+	width:95%;
+	background-color:#F2DEDE;
+	border-color:#EED3D7;
+	color:#B94A48;
+	padding:8px 35px 8px 14px;
+	margin-bottom:20px;
+}
+</style>

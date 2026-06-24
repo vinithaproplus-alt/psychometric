@@ -1,0 +1,71 @@
+body{
+	margin: 0;
+	padding: 0;
+}
+.rr1{
+	text-align: center;
+}
+.rr2{
+	text-align: center;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+
+}
+.rr3{
+	padding-left: 10px;
+}
+.rr3 span{
+	color: #3399ff;
+}
+.rr4{
+	margin-top: 20px
+}
+.rr5{
+	margin-top: 30px;
+	text-align: center;
+	color: #264d73;
+}
+.tt1{
+	margin-top: 20px;
+
+}
+.tt1 p{
+	padding-top: 20px;
+}
+.tt2{
+	text-align: center;
+	padding-top: 10px;
+}
+.tt3 button{
+	background: linear-gradient(90deg, #09203F 0%, #537895 100%);
+	width: 220px;
+	text-align: center;
+	align-items: center;
+	color: #fff;
+}
+.tt3{
+	text-align: center;
+	margin-top: 40px;
+}
+.ss1{
+	margin:20px;
+	 
+}
+.yy1{
+	margin-top: 20px;
+	
+	text-align: center;
+	color: #000066;
+}
+.yy2 button{
+	padding-left: 10px;
+	background-color: #d1e0e0;
+
+
+}
+.yy2{
+	text-align: center;
+	margin-top: 20px;
+}
+

@@ -1,0 +1,614 @@
+<!--<script type="text/javascript" src="assets/plugins/ckeditor/ckeditor.js"></script>--> 
+ <script src="//cdn.ckeditor.com/4.5.9/full/ckeditor.js"></script>  	
+<!-- BEGIN PAGE -->  
+  <div class="page-content">
+      <!-- BEGIN PAGE CONTAINER-->
+      <div class="container-fluid">
+          <!-- BEGIN PAGE HEADER-->   
+          <div class="row-fluid">
+              <div class="span12">
+                  <!-- BEGIN STYLE CUSTOMIZER -->
+                  <?php include("includes/theme.php"); ?>
+                  <!-- END BEGIN STYLE CUSTOMIZER -->  
+                  <!-- BEGIN PAGE TITLE & BREADCRUMB-->
+                  <h3 class="page-title">
+                      <?=$page_title?>
+                  </h3>
+                  <ul class="breadcrumb">
+                      <li>
+                          <i class="icon-home"></i>
+                          <a href="index.php">Home</a> 
+                          <i class="icon-angle-right"></i>
+                      </li>
+                      <li>
+                          <a href="#"><?=$page_title?></a>
+                          <i class="icon-angle-right"></i>
+                      </li>
+                      <li><a href="#"><?php echo ucfirst(str_replace('_',' ',$module_name)); ?></a></li>
+                  </ul>
+                  <!-- END PAGE TITLE & BREADCRUMB-->
+              </div>
+          </div>
+          <!-- END PAGE HEADER-->
+          <!-- BEGIN PAGE CONTENT-->
+          <div class="row-fluid">
+              <div class="span12">
+                  <!-- BEGIN SAMPLE FORM PORTLET-->   
+                  <div class="portlet box blue">
+                      <div class="portlet-title">
+                          <div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+                          <div class="tools">
+                              <a href="javascript:;" class="collapse"></a>
+                              <a href="javascript:;" class="reload"></a>
+                              <a href="javascript:;" class="remove"></a>
+                          </div>
+                      </div>
+                      <div class="portlet-body form">
+                          <!-- BEGIN FORM-->
+                          <form action="cms_report.php?type=update&page=<?=$_GET[page]?>" class="form-horizontal" name="frm" id="frm" method="post" enctype="multipart/form-data">
+                          
+                          
+                              <fieldset>
+          <legend><?php echo ucfirst(str_replace('_',' ',$module_name)); ?> Management</legend>
+          <div class="control-group">
+            <label class="control-label" for="typeahead">Test Name </label>
+            <div class="controls">
+              <select name="page" onChange="home_div(this.value)" id="page">
+                  <!--<option value="career_pref" <?php if($_GET[page]==career_pref) { ?> selected="selected" <?php } ?> >Career Preference</option>
+                  <option value="career_drivers" <?php if($_GET[page]==career_drivers) { ?> selected="selected" <?php } ?>>Career Drivers</option>
+                  <option value="career_orientation" <?php if($_GET[page]==career_orientation) { ?> selected="selected" <?php } ?>>Career Orientation</option>-->
+                  <option value="acquired_personality" <?php if($_GET[page]==acquired_personality) { ?> selected="selected" <?php } ?>>Acquired Personality</option>
+                  <option value="inherent_personality" <?php if($_GET[page]==inherent_personality) { ?> selected="selected" <?php } ?>>Inherent Personality</option>
+                  <option value="learning_style1" <?php if($_GET[page]==learning_style1) { ?> selected="selected" <?php } ?>>Learning Style 1</option>
+                  <option value="learning_style2" <?php if($_GET[page]==learning_style2) { ?> selected="selected" <?php } ?>>Learning Style 2</option>
+                  <option value="multiple_intelligence" <?php if($_GET[page]==multiple_intelligence) { ?> selected="selected" <?php } ?>>Multiple Intelligences Inventory</option>
+                  <option value="vak_adult" <?php if($_GET[page]==vak_adult) { ?> selected="selected" <?php } ?>>VAK Learning Style - Adult</option>
+                  <option value="vak" <?php if($_GET[page]==vak) { ?> selected="selected" <?php } ?>>VAK Learning Style</option>
+                  <!--<option value="interpersonal_needs" <?php if($_GET[page]==interpersonal_needs) { ?> selected="selected" <?php } ?>>Interpersonal Needs</option>
+                  <option value="egogram" <?php if($_GET[page]==egogram) { ?> selected="selected" <?php } ?>>Egogram</option>
+                  <option value="life_position" <?php if($_GET[page]==life_position) { ?> selected="selected" <?php } ?>>Life Position</option>
+                  <option value="injunction" <?php if($_GET[page]==injunction) { ?> selected="selected" <?php } ?>>Injunction</option>
+                  <option value="drivers" <?php if($_GET[page]==drivers) { ?> selected="selected" <?php } ?>>Drivers</option>-->
+                  
+              </select><br />
+            </div>
+          </div>
+
+         
+          
+          <!--<div style="display:none" id="career_pref_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="career_pref" name="pval[career_pref]" rows="" cols=""><?=$data[0][career_pref]?></textarea>
+              </div>
+          </div>
+          </div>
+          
+          <div style="display:none" id="career_drivers_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="career_drivers" name="pval[career_drivers]" rows="" cols=""><?=$data[0][career_drivers]?></textarea>
+              </div>
+          </div>
+          </div>
+		  
+		  
+		  <div style="display:none" id="career_orientation_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="career_orientation" name="pval[career_orientation]" rows="" cols=""><?=$data[0][career_orientation]?></textarea>
+              </div>
+          </div>
+          </div>-->
+		  
+		   <div style="display:none" id="acquired_personality_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="acquired_personality" name="pval[acquired_personality]" rows="" cols=""><?=$data[0][acquired_personality]?></textarea>
+              </div>
+          </div>
+          </div>
+		  
+		   <div style="display:none" id="inherent_personality_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="inherent_personality" name="pval[inherent_personality]" rows="" cols=""><?=$data[0][inherent_personality]?></textarea>
+              </div>
+          </div>
+          </div>
+
+
+          <!--<div style="display:none" id="interpersonal_needs_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="interpersonal_needs" name="pval[interpersonal_needs]" rows="" cols=""><?=$data[0][interpersonal_needs]?></textarea>
+              </div>
+          </div>
+          </div>
+
+
+          <div style="display:none" id="egogram_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="egogram" name="pval[egogram]" rows="" cols=""><?=$data[0][egogram]?></textarea>
+              </div>
+          </div>
+          </div>
+
+          <div style="display:none" id="life_position_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="life_position" name="pval[life_position]" rows="" cols=""><?=$data[0][life_position]?></textarea>
+              </div>
+          </div>
+          </div>
+
+          <div style="display:none" id="injunction_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="injunction" name="pval[injunction]" rows="" cols=""><?=$data[0][injunction]?></textarea>
+              </div>
+          </div>
+          </div>
+
+          <div style="display:none" id="drivers_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="drivers" name="pval[drivers]" rows="" cols=""><?=$data[0][drivers]?></textarea>
+              </div>
+          </div>
+          </div>-->
+
+
+          <div style="display:none" id="learning_style1_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="learning_style1" name="pval[learning_style1]" rows="" cols=""><?=$data[0][learning_style1]?></textarea>
+              </div>
+          </div>
+          </div>
+
+          <div style="display:none" id="learning_style2_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="learning_style2" name="pval[learning_style2]" rows="" cols=""><?=$data[0][learning_style2]?></textarea>
+              </div>
+          </div>
+          </div>
+
+
+
+          <div style="display:none" id="multiple_intelligence_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="multiple_intelligence" name="pval[multiple_intelligence]" rows="" cols=""><?=$data[0][multiple_intelligence]?></textarea>
+              </div>
+          </div>
+          </div>
+
+          <div style="display:none" id="vak_adult_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="vak_adult" name="pval[vak_adult]" rows="" cols=""><?=$data[0][vak_adult]?></textarea>
+              </div>
+          </div>
+          </div>
+
+          <div style="display:none" id="vak_page">
+          <div class="control-group">
+              <div class="controls">
+                  <textarea class="span12 ckeditor m-wrap" id="vak" name="pval[vak]" rows="" cols=""><?=$data[0][vak]?></textarea>
+              </div>
+          </div>
+          </div>
+		  
+		   
+          
+         
+          
+          <div class="form-actions" style="padding:10px 5px 10px 160px;">
+          <input type="button" onclick="validate()" class="btn btn-primary" value="Save">
+          <input type="hidden" name="id" value="1">
+          <input type="hidden" name="type" value="update">
+          <!--<input onclick="back('content_div', '<?php echo $module_name; ?>', '<?php echo $page_no; ?>')" type="reset" class="btn" value="Cancel">-->
+          </div>
+        </fieldset>
+      </form>   
+  </div>
+  </div>
+</div><!--/span-->
+
+</div><!--/row-->
+</div></div>
+<br />
+
+<script>
+function validate()
+{
+	document.frm.submit();
+}
+</script>
+
+
+<script>
+highlight_time_out();
+</script>
+
+<script>
+function home_div(page)
+{	
+	if(page=='career_drivers')
+	{
+		window.location='cms_report.php?page=career_drivers';	
+	}
+	if(page=='career_pref')
+	{
+		window.location='cms_report.php?page=career_pref';	
+	}
+	if(page=='career_orientation')
+	{
+		window.location='cms_report.php?page=career_orientation';	
+	}
+	if(page=='acquired_personality')
+	{
+		window.location='cms_report.php?page=acquired_personality';	
+	}
+	if(page=='inherent_personality')
+	{
+		window.location='cms_report.php?page=inherent_personality';	
+	}
+	if(page=='interpersonal_needs')
+	{
+		window.location='cms_report.php?page=interpersonal_needs';	
+	}
+	if(page=='egogram')
+	{
+		window.location='cms_report.php?page=egogram';	
+	}
+	if(page=='life_position')
+	{
+		window.location='cms_report.php?page=life_position';	
+	}
+	if(page=='injunction')
+	{
+		window.location='cms_report.php?page=injunction';	
+	}
+	if(page=='drivers')
+	{
+		window.location='cms_report.php?page=drivers';	
+	}
+  if(page=='learning_style1')
+  {
+    window.location='cms_report.php?page=learning_style1';  
+  }
+  if(page=='learning_style2')
+  {
+    window.location='cms_report.php?page=learning_style2';  
+  }
+  if(page=='multiple_intelligence')
+  {
+    window.location='cms_report.php?page=multiple_intelligence';  
+  }
+  if(page=='vak_adult')
+  {
+    window.location='cms_report.php?page=vak_adult';  
+  }
+  if(page=='vak')
+  {
+    window.location='cms_report.php?page=vak';  
+  }
+	
+}
+</script>
+
+	
+<?php if($_GET[page]==career_pref) { ?>
+<script>
+		/*document.getElementById('career_pref_page').style.display='block';
+		document.getElementById('career_drivers_page').style.display='none';
+		document.getElementById('career_orientation_page').style.display='none';*/
+		document.getElementById('acquired_personality_page').style.display='none';
+		document.getElementById('inherent_personality_page').style.display='none';
+		/*document.getElementById('interpersonal_needs_page').style.display='none';
+		document.getElementById('egogram_page').style.display='none';
+		document.getElementById('life_position_page').style.display='none';
+		document.getElementById('injunction_page').style.display='none';
+		document.getElementById('drivers_page').style.display='none';*/
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==career_drivers) { ?>
+<script>
+		document.getElementById('career_pref_page').style.display='none';
+		document.getElementById('career_drivers_page').style.display='block';
+		document.getElementById('career_orientation_page').style.display='none';
+		document.getElementById('acquired_personality_page').style.display='none';
+		document.getElementById('inherent_personality_page').style.display='none';
+		document.getElementById('interpersonal_needs_page').style.display='none';
+		document.getElementById('egogram_page').style.display='none';
+		document.getElementById('life_position_page').style.display='none';
+		document.getElementById('injunction_page').style.display='none';
+		document.getElementById('drivers_page').style.display='none';
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==career_orientation) { ?>
+<script>
+		document.getElementById('career_pref_page').style.display='none';
+		document.getElementById('career_drivers_page').style.display='none';
+		document.getElementById('career_orientation_page').style.display='block';
+		document.getElementById('acquired_personality_page').style.display='none';
+		document.getElementById('inherent_personality_page').style.display='none';
+		document.getElementById('interpersonal_needs_page').style.display='none';
+		document.getElementById('egogram_page').style.display='none';
+		document.getElementById('life_position_page').style.display='none';
+		document.getElementById('injunction_page').style.display='none';
+		document.getElementById('drivers_page').style.display='none';
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==acquired_personality) { ?>
+<script>
+		/*document.getElementById('career_pref_page').style.display='none';
+		document.getElementById('career_drivers_page').style.display='none';
+		document.getElementById('career_orientation_page').style.display='none';*/
+		document.getElementById('acquired_personality_page').style.display='block';
+		document.getElementById('inherent_personality_page').style.display='none';
+		/*document.getElementById('interpersonal_needs_page').style.display='none';
+		document.getElementById('egogram_page').style.display='none';
+		document.getElementById('life_position_page').style.display='none';
+		document.getElementById('injunction_page').style.display='none';
+		document.getElementById('drivers_page').style.display='none';*/
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==inherent_personality) { ?>
+<script>
+		/*document.getElementById('career_pref_page').style.display='none';
+		document.getElementById('career_drivers_page').style.display='none';
+		document.getElementById('career_orientation_page').style.display='none';*/
+		document.getElementById('acquired_personality_page').style.display='none';
+		document.getElementById('inherent_personality_page').style.display='block';
+		/*document.getElementById('interpersonal_needs_page').style.display='none';
+		document.getElementById('egogram_page').style.display='none';
+		document.getElementById('life_position_page').style.display='none';
+		document.getElementById('injunction_page').style.display='none';
+		document.getElementById('drivers_page').style.display='none';*/
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==interpersonal_needs) { ?>
+<script>
+		document.getElementById('career_pref_page').style.display='none';
+		document.getElementById('career_drivers_page').style.display='none';
+		document.getElementById('career_orientation_page').style.display='none';
+		document.getElementById('acquired_personality_page').style.display='none';
+		document.getElementById('inherent_personality_page').style.display='none';
+		document.getElementById('interpersonal_needs_page').style.display='block';
+		document.getElementById('egogram_page').style.display='none';
+		document.getElementById('life_position_page').style.display='none';
+		document.getElementById('injunction_page').style.display='none';
+		document.getElementById('drivers_page').style.display='none';
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==egogram) { ?>
+<script>
+		document.getElementById('career_pref_page').style.display='none';
+		document.getElementById('career_drivers_page').style.display='none';
+		document.getElementById('career_orientation_page').style.display='none';
+		document.getElementById('acquired_personality_page').style.display='none';
+		document.getElementById('inherent_personality_page').style.display='none';
+		document.getElementById('interpersonal_needs_page').style.display='none';
+		document.getElementById('egogram_page').style.display='block';
+		document.getElementById('life_position_page').style.display='none';
+		document.getElementById('injunction_page').style.display='none';
+		document.getElementById('drivers_page').style.display='none';
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==life_position) { ?>
+<script>
+		document.getElementById('career_pref_page').style.display='none';
+		document.getElementById('career_drivers_page').style.display='none';
+		document.getElementById('career_orientation_page').style.display='none';
+		document.getElementById('acquired_personality_page').style.display='none';
+		document.getElementById('inherent_personality_page').style.display='none';
+		document.getElementById('interpersonal_needs_page').style.display='none';
+		document.getElementById('egogram_page').style.display='none';
+		document.getElementById('life_position_page').style.display='block';
+		document.getElementById('injunction_page').style.display='none';
+		document.getElementById('drivers_page').style.display='none';
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==injunction) { ?>
+<script>
+		document.getElementById('career_pref_page').style.display='none';
+		document.getElementById('career_drivers_page').style.display='none';
+		document.getElementById('career_orientation_page').style.display='none';
+		document.getElementById('acquired_personality_page').style.display='none';
+		document.getElementById('inherent_personality_page').style.display='none';
+		document.getElementById('interpersonal_needs_page').style.display='none';
+		document.getElementById('egogram_page').style.display='none';
+		document.getElementById('life_position_page').style.display='none';
+		document.getElementById('injunction_page').style.display='block';
+		document.getElementById('drivers_page').style.display='none';
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==drivers) { ?>
+<script>
+		document.getElementById('career_pref_page').style.display='none';
+		document.getElementById('career_drivers_page').style.display='none';
+		document.getElementById('career_orientation_page').style.display='none';
+		document.getElementById('acquired_personality_page').style.display='none';
+		document.getElementById('inherent_personality_page').style.display='none';
+		document.getElementById('interpersonal_needs_page').style.display='none';
+		document.getElementById('egogram_page').style.display='none';
+		document.getElementById('life_position_page').style.display='none';
+		document.getElementById('injunction_page').style.display='none';
+		document.getElementById('drivers_page').style.display='block';
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+<?php if($_GET[page]==learning_style1) { ?>
+<script>
+    /*document.getElementById('career_pref_page').style.display='none';
+    document.getElementById('career_drivers_page').style.display='none';
+    document.getElementById('career_orientation_page').style.display='none';*/
+    document.getElementById('acquired_personality_page').style.display='none';
+    document.getElementById('inherent_personality_page').style.display='none';
+    /*document.getElementById('interpersonal_needs_page').style.display='none';
+    document.getElementById('egogram_page').style.display='none';
+    document.getElementById('life_position_page').style.display='none';
+    document.getElementById('injunction_page').style.display='none';
+    document.getElementById('drivers_page').style.display='none';*/
+    document.getElementById('learning_style1_page').style.display='block';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+<?php if($_GET[page]==learning_style2) { ?>
+<script>
+    /*document.getElementById('career_pref_page').style.display='none';
+    document.getElementById('career_drivers_page').style.display='none';
+    document.getElementById('career_orientation_page').style.display='none';*/
+    document.getElementById('acquired_personality_page').style.display='none';
+    document.getElementById('inherent_personality_page').style.display='none';
+   /*document.getElementById('interpersonal_needs_page').style.display='none';
+    document.getElementById('egogram_page').style.display='none';
+    document.getElementById('life_position_page').style.display='none';
+    document.getElementById('injunction_page').style.display='none';
+    document.getElementById('drivers_page').style.display='none';*/
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='block';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+
+<?php if($_GET[page]==multiple_intelligence) { ?>
+<script>
+   /* document.getElementById('career_pref_page').style.display='none';
+    document.getElementById('career_drivers_page').style.display='none';
+    document.getElementById('career_orientation_page').style.display='none';*/
+    document.getElementById('acquired_personality_page').style.display='none';
+    document.getElementById('inherent_personality_page').style.display='none';
+    /*document.getElementById('interpersonal_needs_page').style.display='none';
+    document.getElementById('egogram_page').style.display='none';
+    document.getElementById('life_position_page').style.display='none';
+    document.getElementById('injunction_page').style.display='none';
+    document.getElementById('drivers_page').style.display='none';*/
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='block';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+
+<?php if($_GET[page]==vak_adult) { ?>
+<script>
+    /*document.getElementById('career_pref_page').style.display='none';
+    document.getElementById('career_drivers_page').style.display='none';
+    document.getElementById('career_orientation_page').style.display='none';*/
+    document.getElementById('acquired_personality_page').style.display='none';
+    document.getElementById('inherent_personality_page').style.display='none';
+    /*document.getElementById('interpersonal_needs_page').style.display='none';
+    document.getElementById('egogram_page').style.display='none';
+    document.getElementById('life_position_page').style.display='none';
+    document.getElementById('injunction_page').style.display='none';
+    document.getElementById('drivers_page').style.display='none';*/
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='block';
+    document.getElementById('vak_page').style.display='none';
+</script>
+<?php } ?>
+
+
+<?php if($_GET[page]==vak) { ?>
+<script>
+    /*document.getElementById('career_pref_page').style.display='none';
+    document.getElementById('career_drivers_page').style.display='none';
+    document.getElementById('career_orientation_page').style.display='none';*/
+    document.getElementById('acquired_personality_page').style.display='none';
+    document.getElementById('inherent_personality_page').style.display='none';
+   /*document.getElementById('interpersonal_needs_page').style.display='none';
+    document.getElementById('egogram_page').style.display='none';
+    document.getElementById('life_position_page').style.display='none';
+    document.getElementById('injunction_page').style.display='none';
+    document.getElementById('drivers_page').style.display='none';*/
+    document.getElementById('learning_style1_page').style.display='none';
+    document.getElementById('learning_style2_page').style.display='none';
+    document.getElementById('multiple_intelligence_page').style.display='none';
+    document.getElementById('vak_adult_page').style.display='none';
+    document.getElementById('vak_page').style.display='block';
+</script>
+<?php } ?>
+<script type="text/javascript">
+	CKEDITOR.replace('.editor');
+</script>
+
+
+
+
+

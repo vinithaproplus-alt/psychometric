@@ -1,0 +1,128 @@
+<style type="text/css">
+.card{
+    height:200px;
+}
+.card.blue {
+    background-color: #3598dc;
+}
+.card.red {
+    background-color: #e7505a;
+}
+.card.violet {
+    background-color: #8E44AD;
+}
+.card .details {
+
+}
+.font-light {
+    padding-top: 25px;
+    text-align: right;
+    margin-right: 30px;
+    font-size: 34px;
+    line-height: 36px;
+    margin-bottom: 0;
+    font-weight: 300;
+    color: #FFF;
+}
+.text-muted {
+	padding-top: 0px;
+    text-align: right;
+    margin-right: 30px;
+    font-size: 14px;
+    line-height: 36px;
+    margin-bottom: 0;
+    font-weight: 300;
+    color: #FFF;
+}
+
+</style>
+
+<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+
+		<!-- BEGIN PAGE -->
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->
+
+				<!-- END PAGE HEADER-->
+				<div id="dashboard">
+
+					<div class="row">
+  <div class="span9">
+
+    <div class="row">
+      <div class="span3">
+      	<div class="card blue">
+                            <div class="card-body">
+                                <div class="d-flex flex-row">
+                                    <div class="round round-lg align-self-center round-info"><i class="ti-wallet"></i></div>
+                                    <div class="m-l-10 align-self-center">
+                                        <h3 class="m-b-0 font-light">
+
+                                            <?php
+
+                                            $totalprice = array();
+                                            if(count($data) > 0) {
+                                                $k=1;
+                                                foreach ($data as $key => $item) {
+
+                                                if($item['date']==date('Y-m-d')) {
+
+                                                $totalprice[]=$item['price'];
+                                            }
+                                            }
+                                            } ?>
+
+							<i class="fa fa-inr"></i>
+ <?=array_sum($totalprice);?> </h3>
+                                        <h5 class="text-muted m-b-0">Today's Test Revenue</h5></div>
+                                </div>
+                            </div>
+                        </div>
+      </div>
+        <div class="span3">
+      	<div class="card red">
+                            <div class="card-body">
+                                <div class="d-flex flex-row">
+                                    <div class="round round-lg align-self-center round-info"><i class="ti-wallet"></i></div>
+                                    <div class="m-l-10 align-self-center">
+                                        <h3 class="m-b-0 font-light">
+
+                                        <?php
+
+							if(count($data) > 0) {
+								$k=1;
+								foreach ($data as $key => $item) {
+
+								$totalprice[]=$item['price'];
+							}
+						} ?>
+
+							<i class="fa fa-inr"></i>
+ <?=array_sum($totalprice);?> </h3>
+                                        <h5 class="text-muted m-b-0">Total Test Revenue</h5></div>
+                                </div>
+                            </div>
+                        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+				</div>
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->
+	</div>
+	<!-- END CONTAINER -->

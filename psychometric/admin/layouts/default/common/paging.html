@@ -1,0 +1,72 @@
+<script>
+function isNumberKey(evt)
+      {
+         var charCode = (evt.which) ? evt.which : event.keyCode
+         if (charCode > 31 && (charCode < 48 || charCode > 57))
+            return false;
+
+         return true;
+      }
+</script>
+<?php
+
+$first_last = Paging::get_dynamic_parent_pages('%pg', ' ', '<b>', '</b>', 6, 'custom');
+
+$current_records = count($data);
+
+$function_prefix = '';
+$search_icon = 'go';
+
+if($type == 'search') {
+	$function_prefix = 'search_';
+	$search_icon = 'go_but';
+}
+
+$search_url = basename($_SERVER['REQUEST_URI']);
+
+?>
+	<td width="240" align="right" style="padding-right: 5px;">Displaying Records <?php echo Paging::showing_from_to($current_records); ?></td>
+            <td width="278" align="right" valign="middle" >
+					<?php
+						if (Paging::$current_page == $first_last[0]) {
+						?>
+							<font style="color:#999999">First</font>
+						<?php
+						} else if (Paging::$entry_count == 0) {
+						?>
+							<font style="color:#999999">First</font>
+						<?php
+						} else {
+						?>
+							<a href="javascript:;" style="color:#000000" onclick="<?php echo $function_prefix; ?>paging('content_div', '<?php echo $search_url; ?>', <?php echo $first_last[0] . $category; ?>)">First</a>
+						<?php
+						}
+						?>
+					   |
+					   <?php echo Paging::get_prev_link('<a href="javascript:;"  style="color:#000000" onclick="'.$function_prefix.'paging(\'content_div\', \''.$search_url.'\', %pg)">Previous </a> | ', '<font style="color:#999999">Previous</font> | '); ?>
+					   <strong><?php echo Paging::page_x_of('PAGE %cur / %all '); ?></strong>
+					   |
+					   <?php echo Paging::get_next_link('<a href="javascript:;"  style="color:#000000" onclick="'.$function_prefix.'paging(\'content_div\', \''.$search_url.'\', %pg)">Next</a> | ', '  <font style="color:#999999">Next</font> |'); ?>
+
+					   <?php if (Paging::$current_page == $first_last[1]) {
+					   ?>
+					   		<font style="color:#999999">Last</font>
+					   <?php
+						} else if (Paging::$entry_count == 0) {
+						?>
+							<font style="color:#999999;">Last</font>
+						<?php
+						} else {
+						?>
+						  	<a href="javascript:;"  style="color:#000000" onclick="<?php echo $function_prefix; ?>paging('content_div', '<?php echo $search_url; ?>', <?php echo $first_last[1] . $category; ?>)">Last</a>
+						<?php
+						}
+						?>
+
+						&nbsp;&nbsp; <a href="#"></a> <a href="#"></a>
+						   </td>
+                    <!--<td width="30" align="right" valign="middle" ><input name="pg" type="text" maxlength="3" id="pg" class="go_text numbers_only"  value=""  onKeyPress="return isNumberKey(event)" style="width:30px;"/></td>
+                    <td width="35" align="right" >
+                    	<a href = "javascript:;"><img src="<?php echo $html_root_path; ?>images/go.gif" border="0" onclick="<?php echo $function_prefix; ?>goto('content_div', '<?php echo $module_name; ?>', <?php echo Paging::get_page() . $category; ?>)" title="Go To"/></a>
+                    </td>-->
+                    <td width="15" align="right" valign="middle" >&nbsp;</td>

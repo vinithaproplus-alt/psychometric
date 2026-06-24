@@ -1,0 +1,214 @@
+	
+
+<!--Check Editor-->
+<script type="text/javascript" src="assets/plugins/ckeditor/ckeditor.js"></script>
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css" />
+<script src="js/jquery-1.8.2.js"></script>
+<script src="js/jquery-ui.js"></script>
+<!--Check Editor-->
+
+<!--Text Counter-->
+<script>
+function textCounter(field,cntfield,maxlimit) {
+if (field.value.length > maxlimit) // if too long...trim it!
+field.value = field.value.substring(0, maxlimit);
+// otherwise, update 'characters left' counter
+else
+cntfield.value = maxlimit - field.value.length;
+}
+</script>
+<!--Text Counter-->
+
+<!--Date Picker-->
+<script type="text/javascript">
+$(function() {
+var date = new Date();
+var currentMonth = date.getMonth();
+var currentDate = date.getDate();
+var currentYear = date.getFullYear();
+$('#datepicker').datepicker({
+minDate: new Date(currentYear, currentMonth, currentDate)
+});
+});
+</script>
+<!--Date Picker-->
+
+
+<script src="assets/scripts/app.js"></script>
+<script src="assets/scripts/form-components.js"></script>
+
+<script type="text/javascript" charset="utf-8">
+  $(document).ready(function() {
+    var f = $.farbtastic('#picker');
+    var p = $('#picker').css('opacity', 0.25);
+    var selected;
+    $('.colorwell')
+      .each(function () { f.linkTo(this); $(this).css('opacity', 0.75); })
+      .focus(function() {
+        if (selected) {
+          $(selected).css('opacity', 0.75).removeClass('colorwell-selected');
+        }
+        f.linkTo(this);
+        p.css('opacity', 1);
+        $(selected = this).css('opacity', 1).addClass('colorwell-selected');
+      });
+  });
+</script> 
+
+
+<style>
+.error_alert
+{
+	width:95%;
+	background-color:#F2DEDE;
+	border-color:#EED3D7;
+	color:#B94A48;
+	padding:8px 35px 8px 14px;
+	margin-bottom:20px;
+}
+</style>
+	<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form id="blog_frm" action="blog.php" name="blog" method="post" class="form-horizontal" enctype="multipart/form-data">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										<?php if ($_GET[id]!='') { ?>
+										Product Details Updated Successfully!
+										<?php } else { ?>
+										Product Details Added Successfully!
+										<?php } ?>
+									</div>
+									<div class="alert alert-error1 hide">
+										Product Already Exists
+										<button class="close" data-dismiss="alert"></button>
+									</div>
+									
+									
+									<div class="control-group">
+										<label class="control-label">Title<span class="required">*</span></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="text" placeholder="Title"  name="pval[title]" id="title" value = "<?php echo $data[0]['title']; ?>">
+										</div>
+									</div>
+                                    
+									
+                                    
+                                    <!--Single Image Upload-->
+									<div class="control-group">
+										<label class="control-label">Image<span class="required">*</span></label>
+										<div class="controls">
+											<input type="file" name="image" id="image">
+											<?php echo Upload::single_images_edit_display($data[0][image],$folder_name); ?><br />
+										</div>
+									</div>
+                                    <!--Single Image Upload-->
+                                    
+                                    
+                                    
+                                    <div class="control-group">
+										<label class="control-label">Description <span class="required">*</span></label>
+										<div class="controls">
+											<textarea  class="span12 ckeditor m-wrap text_editor"  name="pval[description]" id="description	" cols="20" rows="5" tyle="width:25%; height:150px;"><?php echo stripslashes($data[0]['description']); ?></textarea> 
+										</div>
+									</div>
+                                    <?php
+                                    $d = $data[0]['date'];
+                                    //print_r($data[0]);
+
+                                    $date1 = main::explode_fun($data[0]['date']); 
+                                    //print_r($date1);
+
+                                    if($data[0]['date']!="") { 
+	 
+	                               $pdate = $date1[2]. '/' .$date1[1]. '/' .$date1[0];
+	                           } else {
+	                           $pdate ="";
+
+	                       }
+
+                                   
+                                     ?>
+                                     <div class="control-group">
+										<label class="control-label"> Date <span class="required">*</span></label>
+										<div class="controls">
+											<input name="pval[date]" id="datepicker"  type="text" readonly="readonly" value="<?php echo $pdate; ?>" />
+										</div>
+									</div>
+                                    
+                                   
+                                
+									<div class="control-group">
+										<label class="control-label">Status <span class="required">*</span></label>
+										<div class="controls">
+											<select name="pval[status]" title="Select the Status!" >
+												<?php build_select_options($status_array, $pval['status']); ?>
+											</select>
+										</div>
+									</div>
+                                    
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Submit</button>
+									<?php if ($_GET[id]!='') { ?>
+										<input type="hidden" name="id" id="id" value="<?php echo $_GET['id']; ?>">
+										<input type="hidden" name="type" value="update">
+									<?php } else { ?>
+										<input type="hidden" name="type" value="add" />
+									<?php } ?>
+										<button type="button" onClick="window.location='blog.php'" class="btn">Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+
+<script>
+highlight_time_out();
+</script>

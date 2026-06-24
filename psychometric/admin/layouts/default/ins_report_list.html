@@ -1,0 +1,308 @@
+<script>
+function codeAddress(id) 
+{ 
+	popupWindow = window.open('template_preview.php?id='+id,'name',"directories=no, status=no, menubar=no, scrollbars=yes, resizable=no,width=600, height=400,top=200,left=550");
+    popupWindow.focus();
+}
+</script>
+
+
+<!-- BEGIN CONTAINER -->
+		<div id="content_div">
+		<!-- BEGIN PAGE -->
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->        
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							<?=$page_title?>
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								<a href="#"><?=$page_title?></a>
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					
+					<div class="span12">
+						<!-- BEGIN EXAMPLE TABLE PORTLET-->
+						
+						<div class="portlet box blue">
+							<div class="portlet-title">
+								<div class="caption"><i class="icon-reorder"></i><?=$page_title?></div>
+								<div class="tools">
+									<a href="javascript:;" class="collapse"></a>
+									<a href="javascript:;" class="reload"></a>
+									<a href="javascript:;" class="remove"></a>
+								</div>
+							</div>								
+									
+							<div class="portlet-body">
+															
+							<div class="portlet-body">
+								<div class="table-toolbar">
+								</div>
+                                
+								<form method="get">
+								<table width="80%" align="center">
+									<tr>
+								      <td colspan="2"><input placeholder="Enetr Name or Email" type="text" name="search_term" class="span15 m-wrap" value="<?=$_GET['search_term']?>" style="margin-top: 15px;" /></td>
+								      <td>
+								      	<select name="test_code" id="test_code" class="span15 m-wrap" style="margin-top: 15px;">
+												<option value="">Select test</option>
+
+												
+												<?php
+												$test_list=Main::test_list();
+
+								                for($i=0;$i<count($test_list);$i++){ ?>
+												<option <?php if($_GET['test_code']==$test_list[$i]['test_code']) { echo "selected"; } ?> value="<?=$test_list[$i]['test_code'];?>"><?php echo $test_list[$i]['test_code'];?></option>
+												<?php } ?>
+											</select>
+										</td>
+								      <td>
+								      		<select name="approve_all" id="approve_all" style="margin-top: 15px;" class="span15 m-wrap">
+												<option value="" >Select Status</option>
+												<option value="1" <?php if(isset($_GET['approve_all']) && $_GET['approve_all']==1) { echo "selected"; } ?>>Approved</option>
+												<option value="0" <?php if(isset($_GET['approve_all']) && $_GET['approve_all']==0 && $_GET['approve_all']!='') { echo "selected"; } ?>>Blocked</option>
+											</select></td>
+											<td  align="right" style="border:none;"><input class="btn blue" type="submit" value="Search"></td>
+									  <td align="right" style="border:none;"><input class="btn" type="button" value="Cancel" onclick="window.location='ins_report_list.php'"></td>
+								  </tr>
+								</table>
+								</form>
+								
+                                 <div class="table_responsive">
+								<table class="table table-striped table-hover table-bordered" id="sample_editable_1">
+									<thead>
+										<tr>
+											<th>S.No</th>
+											<th>Name</th>										
+											<th>Email</th>										
+											<th>Test Code</th>
+											<th>Status</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+									
+						
+
+						<?php 
+
+							if(count($data) > 0) {
+								$k=1;
+								foreach ($data as $key => $item) {
+							
+									$highlight_row_id = ($item['id'] == $uval['id']) ? 'show_highlight' : $item['id'];
+									$status_img = ($item['status'] == 1) ? 'active_icn' : 'inactive_icn';
+									$meny_type = ($item['menu_type'] == 1) ? 'Top Menu' : 'Left Menu';
+									$change_status = ($item['status'] == 1) ? 0 : 1;
+									$content = (strlen($item['content']) > 1000) ? substr($item['content'], 0, 1000)."..." : $item['content'] ;
+
+									$user_details=main::user_details($item['user_id']);
+									$test_details=main::test_details($item['test_id']);
+
+
+								?>	
+										<tr >
+											<td><?php echo $seriol_no++; ?></td>
+											<td><?php echo ucfirst($user_details[0][first_name]). ' ' .ucfirst($user_details[0][last_name]);  ?></td>
+											<td><?php echo $user_details[0]['email']; ?></td>
+											<td><?php echo $test_details[0]['test_name']; ?></td>
+											<td class="center">
+											<div id="status_div<?php echo $item['id']; ?>"> 
+							
+							<?php if($item['status']==1 ) { ?>
+							<a href="ins_report_list.php?val=0&type=change_status_all_field&testcode=<?=$test_details[0]['test_code']?>&userid=<?=$user_details[0]['id']?>" style="text-decoration:none;" ><span class="label label-success"><b>Approved</b></span></a>
+							<?php } else { ?>
+							<a href="ins_report_list.php?val=1&type=change_status_all_field&testcode=<?=$test_details[0]['test_code']?>&userid=<?=$user_details[0]['id']?>" style="text-decoration:none;" ><span class="label label-inverse">Blocked</span></a>
+							<?php } ?></div>
+										
+							<td>
+
+<?php
+ $check_test_sql="SELECT * FROM test_score_pref WHERE test_id='".$test_details[0]['test_code']."' AND user_id='".$item['user_id']."'  ";
+$check_test_query=$app->getrows($check_test_sql);
+$check_test_row=count($check_test_query); 
+
+if($test_details[0]['test_code']=="CP1") {
+
+$total_question_sql = "SELECT id,question FROM pref_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+
+}
+ if($test_details[0]['test_code']=="CD") {
+$total_question_sql = "SELECT id,question FROM carrer_drivers_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+} 
+if($test_details[0]['test_code']=="CO") { 
+  $total_question_sql = "SELECT id,question FROM orientation_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+} 
+if($test_details[0]['test_code']=="AP") { 
+$total_question_sql = "SELECT id,question FROM acquired_personality WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+} 
+if($test_details[0]['test_code']=="IP") { 
+  $total_question_sql = "SELECT id,question FROM inherent_personality_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+} 
+if($test_details[0]['test_code']=="IN") { 
+$total_question_sql = "SELECT id,question FROM interpersonal_needs_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query); 
+}
+if($test_details[0]['test_code']=="EGO") { 
+$total_question_sql = "SELECT id,question FROM egogram_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="LP") { 
+$total_question_sql = "SELECT id,question FROM life_position_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="INJ") { 
+$total_question_sql = "SELECT id,question FROM injunctions_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="DR") { 
+$total_question_sql = "SELECT id,question FROM drivers_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=mysqli_num_rows($total_question_query);
+}
+if($test_details[0]['test_code']=="KLS") { 
+$total_question_sql = "SELECT id,question FROM kolb_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="HM") { 
+$total_question_sql = "SELECT id,question FROM honey_mumford_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="MII") { 
+$total_question_sql = "SELECT id,question FROM multiple_intelligence_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="VAK-ADULT") { 
+$total_question_sql = "SELECT id,question FROM vak_adult_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+if($test_details[0]['test_code']=="VAK") { 
+$total_question_sql = "SELECT id,question FROM vak_questions WHERE status='1' ";
+$total_question_query=$app->getrows($total_question_sql);
+$total_question_row=count($total_question_query);
+}
+
+
+ if($check_test_row==$total_question_row) { 
+
+if($test_details[0]['test_code']=="CP1") { ?>
+<input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/career_preference_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+
+<?php } if($test_details[0]['test_code']=="CD") { ?>
+
+<input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/career_drivers_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+
+  <?php } if($test_details[0]['test_code']=="CO") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/career_orientation_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+  <?php } if($test_details[0]['test_code']=="AP") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/acquired_personality_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+  <?php } if($test_details[0]['test_code']=="IP") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/inherent_personality_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+  <?php } if($test_details[0]['test_code']=="IN") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/interpersonal_needs_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+  <?php } if($test_details[0]['test_code']=="EGO") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/egogram_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+<?php } if($test_details[0]['test_code']=="LP") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/life_position_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+<?php } if($test_details[0]['test_code']=="INJ") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/injunction_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+<?php } if($test_details[0]['test_code']=="DR") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/drivers_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+ <?php } if($test_details[0]['test_code']=="KLS") { ?>
+   <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/kolb_learninf_style_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+ <?php } if($test_details[0]['test_code']=="HM") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/honey_mumford_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+ <?php } if($test_details[0]['test_code']=="MII") { ?>
+ <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/multiple_intelligence_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" />
+ <?php } ?>
+ <?php if($test_details[0]['test_code']=="VAK-ADULT") { ?>
+ <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/vak_adult_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" /> 
+<?php } if($test_details[0]['test_code']=="VAK") { ?>
+  <input class="btn purple" onclick="window.location='https://upbright.org/onlinetest/vak_report?testcode=<?=$test_details[0]['test_code'];?>&user_id=<?=$user_details[0][id];?>&user_name=<?=$user_details[0][first_name];?>'" type="button" name="test_completed" value="Download" /> 
+<?php } } else { ?>
+	<input class="btn red" type="button" name="test_completed" value="Not Completed" />
+<?php } ?>
+									&nbsp;  &nbsp; 
+
+									<!--<a href="ins_report_list.php?val=1&type=delete_report&testcode=<?=$test_details[0]['test_code']?>&userid=<?=$user_details[0]['id']?>" class="btn red"><i class="icon-trash"></i> Delete</a>-->		
+							</td>
+								</tr>
+							
+							<?php $k++; } } else { ?>
+								 <tr>
+									 <td height="40" colspan="7" style="text-align:center; padding-top:25px;">
+									 <h2 style="font-size:14px; font-weight:100">Not yet to add <?php echo str_replace('_',' ',$module_name); ?> details</h2></td>
+								</tr>
+					
+								<?php } ?>											
+									</tbody>
+								</table>
+								</div>
+                              <br />
+								
+						<?php
+								if(count($data) > 0) { ?>
+									<div class="box-header well" style="padding:10px;">
+									<table width="100%">
+									<tr>
+									<td>&nbsp;</td>
+									<td><?php if(count($data) > 0) { include ADMIN_LAYOUT_PATH . 'common/paging.html'; } ?></td>
+									</tr>
+									</table>			
+									
+									</div>
+						<?php } ?>			
+															
+							</div>
+						</div>
+						<!-- END EXAMPLE TABLE PORTLET-->
+					</div>
+				</div>
+				</div>
+				<!-- END PAGE CONTENT -->
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->
+	</div>
+	<!-- END CONTAINER -->
+
+	

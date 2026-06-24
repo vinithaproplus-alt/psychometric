@@ -1,0 +1,479 @@
+<?php
+$curl = curl_init();
+curl_setopt_array($curl, array(
+ CURLOPT_URL => "http://api.onlinepsychometrictest.com/test_list",
+ CURLOPT_RETURNTRANSFER => true,
+ CURLOPT_ENCODING => "",
+ CURLOPT_MAXREDIRS => 10,
+ CURLOPT_TIMEOUT => 30,
+ CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+ CURLOPT_CUSTOMREQUEST => "POST",
+ CURLOPT_POSTFIELDS =>
+"secretCode=107b4d42ab435980e40d22bdd1e175a1",
+ CURLOPT_HTTPHEADER => array(
+ "cache-control: no-cache",
+ "content-type: application/x-www-form-urlencoded",
+ "postman-token: 6685a8ee-c678-4609-c478-4ed40d25d996"
+ ),
+));
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+
+$api_data = json_decode($response,true);
+?>
+
+
+<link href="assets/bootstrap-select/select2.css" rel="stylesheet"/>
+<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							Generate Links
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								Send Links
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+
+
+				<?php if ($_GET[msg]=='success') { ?>
+				<div class="alert alert-success">
+										<button class="close" data-dismiss="alert"></button>
+										Test link send to user mail successfully.
+									</div>
+				<?php } ?>
+
+
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form id="linkform" name="linkform" action="generate_link.php" method="post" class="form-horizontal">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										<?php if ($_GET[id]!='') { ?>
+										New News Letter Group Details Updated Successfully!
+										<?php } else { ?>
+										New News Letter Group Details Added Successfully!
+										<?php } ?>
+									</div>
+									<div id="category_exists"  class="alert alert-error1 hide">
+										<button class="close" data-dismiss="alert"></button>
+										News Letter Group Already Exists.
+									</div>
+
+
+
+									
+									<div class="control-group">
+										<label class="control-label"> Select Users <span class="required">*</span></label>
+										<div class="controls" >
+											<select name="user" id="user" class="span6 m-wrap" required="" onchange="generate_link()">
+												<option value="">Select user</option>
+												<?php
+								foreach ($users_list as $key => $item) { ?>
+												<option value="<?=$item[email];?>"><?php echo $item[first_name];?> <?php echo $item[last_name];?></option>
+												<?php } ?>
+											</select>
+											
+										</div>
+									</div>
+									
+									
+									<div class="control-group" style="margin-top: 20px;">
+										<label class="control-label"> Select Test:  <span class="required">*</span></label>
+										<div class="controls">
+											<select style="min-height: 280px;" multiple name="test_code" id="test_code" class="span6 m-wrap" required="" >
+												<option value="">Select test</option>
+
+												<?php
+								                for($i=0;$i<count($api_data['message']);$i++){ ?>
+												<option value="<?=$api_data['message'][$i]['test_code'];?>"><?php echo $api_data['message'][$i]['test_name'];?></option>
+												<?php } ?>
+
+												<?php
+
+								                for($i=0;$i<count($test_list);$i++){ ?>
+												<option value="<?=$test_list[$i]['test_code'];?>"><?php echo $test_list[$i]['test_code'];?></option>
+												<?php } ?>
+
+											</select>
+
+
+											<button type="button" class="btn green" onclick="generate_link()"><i class="icon-ok"></i>Generate</button>
+										
+										</div>
+									</div>									
+
+									<div id="result" ></div>
+
+
+									<div class="control-group">
+									
+										<div class="controls">
+											<textarea required="" class="span6 m-wrap" type="type" name="final_test_code" id="final_test_code" rows="10" ></textarea>
+										</div>
+									</div>
+
+
+
+									<div class="control-group">
+										<label class="control-label"> User Email:  <span class="required">*</span></label>
+										<div class="controls">
+											<input readonly type="text" class="span6 m-wrap" name="email" id="email" required="">
+										
+										</div>
+									</div>
+
+									
+									
+
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Submit</button>
+										<input type="hidden" name="type" value="sent_mail" />
+										<input readonly type="hidden" class="span6 m-wrap" name="final_invite_code" id="final_invite_code">
+										<button type="button" onClick="window.location='list_test.php'" class="btn">Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+
+
+
+		<!-- BEGIN FOOTER -->
+
+	<div class="footer">
+
+		<div class="footer-inner">
+
+			Copyright 2019 UP BRIGHT. All rights reserved.  Designed  by  <a href="https://www.propluslogics.com/" target="_blank">Web Design Company</a>
+
+		</div>
+
+		<div class="footer-tools">
+
+			<span class="go-top">
+
+			<i class="icon-angle-up"></i>
+
+			</span>
+
+		</div>
+
+	</div>
+
+	<!-- END FOOTER -->
+
+    
+
+    <!--<script src="assets/plugins/jquery-1.10.1.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jquery-migrate-1.2.1.min.js" type="text/javascript"></script>
+
+    <script src="assets/plugins/jquery-ui/jquery-ui-1.10.1.custom.min.js" type="text/javascript"></script>      
+
+	<script src="assets/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/bootstrap-hover-dropdown/twitter-bootstrap-hover-dropdown.min.js" type="text/javascript" ></script>
+
+    <script src="assets/plugins/jquery-slimscroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jquery.blockui.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jquery.cookie.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/uniform/jquery.uniform.min.js" type="text/javascript" ></script>-->
+
+    <script type="text/javascript" src="assets/plugins/select2/select2.min.js"></script>
+
+	<script type="text/javascript" src="assets/plugins/data-tables/jquery.dataTables.js"></script>
+
+	<script type="text/javascript" src="assets/plugins/data-tables/DT_bootstrap.js"></script>
+
+    <!--<script src="assets/scripts/app.js"></script>-->
+
+	<script src="assets/scripts/table-editable.js"></script>    
+
+	<script>
+
+		jQuery(document).ready(function() {       
+
+		   App.init();
+
+		   TableEditable.init();
+
+		});
+
+	</script>
+
+    
+
+<script type='text/javascript' src='https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js'></script>
+
+<script>
+
+$(document).ready(function () {
+		$('#user').select2();
+		//alert(1);
+
+});
+</script>
+
+	<!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+
+	<!-- BEGIN CORE PLUGINS -->   
+
+	<script src="assets/plugins/jquery-1.10.1.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jquery-migrate-1.2.1.min.js" type="text/javascript"></script>
+
+	<!-- IMPORTANT! Load jquery-ui-1.10.1.custom.min.js before bootstrap.min.js to fix bootstrap tooltip conflict with jquery ui tooltip -->
+
+	<script type="text/javascript" src="assets/plugins/jquery-validation/dist/jquery.validate.min.js"></script>
+
+	<script src="assets/plugins/jquery-ui/jquery-ui-1.10.1.custom.min.js" type="text/javascript"></script>      
+
+	<script src="assets/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/bootstrap-hover-dropdown/twitter-bootstrap-hover-dropdown.min.js" type="text/javascript" ></script>
+
+	<!--[if lt IE 9]>
+
+	<script src="plugins/excanvas.min.js"></script>
+
+	<script src="plugins/respond.min.js"></script>  
+
+	<![endif]-->   
+
+	<script src="assets/plugins/jquery-slimscroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jquery.blockui.min.js" type="text/javascript"></script>  
+
+	<script src="assets/plugins/jquery.cookie.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/uniform/jquery.uniform.min.js" type="text/javascript" ></script>
+
+	<!-- END CORE PLUGINS -->
+
+	<!-- BEGIN PAGE LEVEL PLUGINS -->
+
+	<script src="assets/plugins/jqvmap/jqvmap/jquery.vmap.js" type="text/javascript"></script>   
+
+	<script src="assets/plugins/jqvmap/jqvmap/maps/jquery.vmap.russia.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jqvmap/jqvmap/maps/jquery.vmap.world.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jqvmap/jqvmap/maps/jquery.vmap.europe.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jqvmap/jqvmap/maps/jquery.vmap.germany.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jqvmap/jqvmap/maps/jquery.vmap.usa.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jqvmap/jqvmap/data/jquery.vmap.sampledata.js" type="text/javascript"></script>  
+
+	<script src="assets/plugins/flot/jquery.flot.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/flot/jquery.flot.resize.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jquery.pulsate.min.js" type="text/javascript"></script>
+
+	<script src="assets//bootstrap-daterangepicker/date.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/bootstrap-daterangepicker/daterangepicker.js" type="text/javascript"></script>     
+
+	<script src="assets/plugins/gritter/js/jquery.gritter.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/fullcalendar/fullcalendar/fullcalendar.min.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jquery-easy-pie-chart/jquery.easy-pie-chart.js" type="text/javascript"></script>
+
+	<script src="assets/plugins/jquery.sparkline.min.js" type="text/javascript"></script>  
+
+	<!-- END PAGE LEVEL PLUGINS -->
+
+	<script src="assets/scripts/form-validation.js"></script> 
+
+	<!-- BEGIN PAGE LEVEL SCRIPTS -->
+
+	<script src="assets/scripts/app.js" type="text/javascript"></script>
+
+	<!-- END PAGE LEVEL STYLES -->    
+
+	<script>
+
+		jQuery(document).ready(function() {   
+
+		   // initiate layout and plugins
+
+		   App.init();
+
+		   FormValidation.init();
+
+		});
+
+	</script>
+
+	<!-- END JAVASCRIPTS -->   	
+
+
+
+	<script src="assets/scripts/index.js" type="text/javascript"></script>
+
+	<script src="assets/scripts/tasks.js" type="text/javascript"></script>        
+
+	<!-- END PAGE LEVEL SCRIPTS -->  
+
+	<script>
+
+		jQuery(document).ready(function() {    
+
+		   //App.init(); // initlayout and core plugins
+
+		   Index.init();
+
+		   Index.initJQVMAP(); // init index page's custom scripts
+
+		   Index.initCalendar(); // init index page's custom scripts
+
+		   Index.initCharts(); // init index page's custom scripts
+
+		   Index.initChat();
+
+		   Index.initMiniCharts();
+
+		   Index.initDashboardDaterange();
+
+		   Index.initIntro();
+
+		   Tasks.initDashboardWidget();
+
+		});
+
+	</script>
+
+	<!-- END JAVASCRIPTS -->
+
+</body>
+
+<!-- END BODY -->
+
+</html>
+
+
+<script src="assets/bootstrap-select/jquery-1.8.0.min.js"></script>
+<script src="assets/bootstrap-select/select2.js"></script>
+<script>
+$(document).ready(function(){
+  $('#user').select2();
+});
+</script>
+
+<script type="text/javascript">
+
+function select_user(email) {
+
+		document.getElementById('email').value=email;
+
+	}
+
+	function generate_link() {
+
+		/*if(document.getElementById('user').value=="") {
+		alert('Please select user.');	
+		} else if(document.getElementById('test_code').value=="") {
+			alert('Please select test.');
+		} else*/
+
+		 if(document.getElementById('test_code').value=="" || document.getElementById('user').value=="") {
+			alert('Please select test and user.');
+		} else {
+
+		 var test_code = [];
+
+		 $("#test_code :selected").each(function(){
+                test_code.push($(this).val());
+            });
+
+	    var testcode=test_code;
+
+		//var testcode=document.getElementById('test_code').value;
+		var usercode=document.getElementById('user').value;
+
+		document.getElementById('email').value=usercode;
+		
+		 $.ajax({
+            type: "POST",
+            url: '../mutiple_test_link_generate.php',
+            data: 'testcode='+testcode+'&usercode='+usercode,
+            beforeSend: function(){
+    // Show image container
+     $('#result').html('<img src="images/loading.gif" width="50">');
+   },
+            success: function(response)
+            {
+
+            	//alert(response);
+            	//('#result').html(response);
+            	document.getElementById('final_test_code').value=response;
+
+            	/*var res=response.split(",");           	
+            	document.getElementById('final_test_code').value=res[0];
+            	document.getElementById('final_invite_code').value=res[1];*/
+            	$( "#result" ).html ( "<br><p class='error_alert' style='color:green;text-align:center'>Test link generated!</p>" );
+                
+           }
+       });
+		}
+
+
+	}
+</script>
+<style>
+.error_alert
+{
+	width:95%;
+	background-color:#F2DEDE;
+	border-color:#EED3D7;
+	color:#B94A48;
+	padding:8px 35px 8px 14px;
+	margin-bottom:20px;
+}
+</style>

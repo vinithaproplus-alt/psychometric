@@ -1,0 +1,775 @@
+<?php
+date_default_timezone_set("Australia/Melbourne");
+?>
+<!DOCTYPE html>
+
+<!--
+
+Template Name: Metronic - Responsive Admin Dashboard Template build with Twitter Bootstrap 2.3.2
+
+Version: 1.4
+
+Author: KeenThemes
+
+Website: http://www.keenthemes.com/preview/?theme=metronic
+
+Purchase: http://themeforest.net/item/metronic-responsive-admin-dashboard-template/4021469
+
+-->
+
+<!--[if IE 8]> <html lang="en" class="ie8 no-js"> <![endif]-->
+
+<!--[if IE 9]> <html lang="en" class="ie9 no-js"> <![endif]-->
+
+<!--[if !IE]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
+
+<!-- BEGIN HEAD -->
+
+<head>
+
+	<meta charset="utf-8" />
+
+	<title> <?=ucfirst(title());?> | <?php if($_SESSION['admin_logged_id']=="1") { ?> Admin <?php } else { echo $_SESSION['username']; } ?> </title>
+
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+	<meta content="" name="description" />
+
+	<meta content="" name="author" />
+
+	<!-- BEGIN GLOBAL MANDATORY STYLES -->
+
+	<link href="assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+
+	<link href="assets/plugins/bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" type="text/css"/>
+
+	<link href="assets/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css"/>
+
+	<link href="assets/css/style-metro.css" rel="stylesheet" type="text/css"/>
+
+	<link href="assets/css/style.css" rel="stylesheet" type="text/css"/>
+
+	<link href="assets/css/style-responsive.css" rel="stylesheet" type="text/css"/>
+
+	<link href="assets/css/themes/default.css" rel="stylesheet" type="text/css" id="style_color"/>
+
+	<!--<link href="assets/plugins/uniform/css/uniform.default.css" rel="stylesheet" type="text/css"/>-->
+
+	<!-- END GLOBAL MANDATORY STYLES -->
+
+	<!-- BEGIN PAGE LEVEL PLUGIN STYLES -->
+
+	<link href="assets/plugins/gritter/css/jquery.gritter.css" rel="stylesheet" type="text/css"/>
+
+	<link href="assets/plugins/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css" />
+
+	<link href="assets/plugins/fullcalendar/fullcalendar/fullcalendar.css" rel="stylesheet" type="text/css"/>
+
+	<link href="assets/plugins/jqvmap/jqvmap/jqvmap.css" rel="stylesheet" type="text/css" media="screen"/>
+
+	<link href="assets/plugins/jquery-easy-pie-chart/jquery.easy-pie-chart.css" rel="stylesheet" type="text/css" media="screen"/>
+
+	<link href="assets/plugins/select2/select2.css" rel="stylesheet" type="text/css" media="screen"/>
+
+
+	<!-- END PAGE LEVEL PLUGIN STYLES -->
+
+	<!-- BEGIN PAGE LEVEL STYLES -->
+
+	<link href="assets/css/pages/tasks.css" rel="stylesheet" type="text/css" media="screen"/>
+
+
+	<!-- END PAGE LEVEL STYLES -->
+
+<link rel="icon" href="https://prospertheories.com/wp-content/uploads/2021/11/cropped-site-icon-2.png" sizes="32x32" />
+<link rel="icon" href="https://prospertheories.com/wp-content/uploads/2021/11/cropped-site-icon-2.png" sizes="192x192" />
+<link rel="apple-touch-icon-precomposed" href="https://prospertheories.com/wp-content/uploads/2021/11/cropped-site-icon-2.png" />
+<meta name="msapplication-TileImage" content="https://prospertheories.com/wp-content/uploads/2021/11/cropped-site-icon-2.png" />
+
+
+
+    <style>
+
+		.header .brand {width: 282px !important;}
+
+	</style>
+
+
+
+	<script type="text/javascript" src="assets/js/function_common.js"></script>
+
+
+
+
+
+	<?php if(isset($_SESSION['queryBuilder']) && $_SESSION['queryBuilder'] == "false") {?>
+	<div class="header-floating-message-querybuilder" align="center">
+
+	  <div>
+
+		<center>
+
+		  <b>Please ensure that minimum of 2 query builders are enabled</b>
+
+		</center>
+
+	  </div>
+
+	</div>
+
+	<?php } ?>
+
+	<div id="common-floating-message" align="center" class="header-floating" style="display:block;"></div>
+
+	<?php
+
+	 if( isset($_SESSION['flash_msg'])){
+
+		 display_top_alert($_SESSION['flash_msg'],$_SESSION['color_msg']);
+
+		 unset($_SESSION['flash_msg']);
+
+		 unset($_SESSION['color_msg']);
+
+		 }
+
+	?>
+
+
+
+
+
+</head>
+
+<!-- END HEAD -->
+
+<!-- BEGIN BODY -->
+
+
+
+<body class="page-header-fixed">
+
+
+
+	<!-- BEGIN HEADER -->
+
+	<div class="header navbar navbar-inverse navbar-fixed-top">
+
+		<!-- BEGIN TOP NAVIGATION BAR -->
+
+		<div class="navbar-inner">
+
+			<div class="container-fluid">
+
+				<!-- BEGIN LOGO -->
+
+			<a class="brand" style="color:#FFFFFF; margin:0px; font-weight:bold; text-transform:uppercase;" href="index.php">	<!--<img src="https://prospertheories.com/onlinetest/images/logo.png" width="150" height="100">-->
+
+				<?=ucfirst(title());?>
+
+				</a>
+
+				<!-- END LOGO -->
+
+				<!-- BEGIN RESPONSIVE MENU TOGGLER -->
+
+				<a href="javascript:;" class="btn-navbar collapsed" data-toggle="collapse" data-target=".nav-collapse">
+
+				<img src="assets/img/menu-toggler.png" alt="" />
+
+				</a>
+
+				<!-- END RESPONSIVE MENU TOGGLER -->
+
+				<!-- BEGIN TOP NAVIGATION MENU -->
+
+				<ul class="nav pull-right">
+
+					<!-- BEGIN USER LOGIN DROPDOWN -->
+
+					<li class="dropdown user">
+
+						<a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+
+						<img alt="" src="assets/img/pro.png" />
+
+						<span class="username"><?php if($_SESSION['admin_logged_id']=="1") { ?> Admin <?php } else { echo $_SESSION['username']; } ?></span>
+
+						<i class="icon-angle-down"></i>
+
+						</a>
+
+						<ul class="dropdown-menu">
+
+							<li><a href="javascript:;" id="trigger_fullscreen"><i class="icon-move"></i> Full Screen</a></li>
+
+							<li><a href="logout.php"><i class="icon-key"></i> Log Out</a></li>
+
+						</ul>
+
+					</li>
+
+					<!-- END USER LOGIN DROPDOWN -->
+
+					<!-- END USER LOGIN DROPDOWN -->
+
+				</ul>
+
+				<!-- END TOP NAVIGATION MENU -->
+
+			</div>
+
+		</div>
+
+		<!-- END TOP NAVIGATION BAR -->
+
+	</div>
+
+	<!-- END HEADER -->
+
+	<!-- BEGIN CONTAINER -->
+
+	<div class="page-container">
+
+		<!-- BEGIN SIDEBAR -->
+
+		<div class="page-sidebar nav-collapse collapse">
+
+		<?php  $url=basename($_SERVER['REQUEST_URI']);
+
+		       $url=explode('?',$url);  ?>
+
+			<!-- BEGIN SIDEBAR MENU -->
+
+			<ul class="page-sidebar-menu">
+
+				<li>
+
+					<!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+
+					<div class="sidebar-toggler hidden-phone"></div>
+
+					<!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+
+				</li>
+
+				<!--<li>-->
+
+					<!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
+
+					<!--<form class="sidebar-search">
+
+						<div class="input-box">
+
+							<a href="javascript:;" class="remove"></a>
+
+							<input type="text" placeholder="Search..." />
+
+							<input type="button" class="submit" value=" " />
+
+						</div>
+
+					</form>-->
+
+					<!-- END RESPONSIVE QUICK SEARCH FORM -->
+
+				<!--</li>-->
+
+				<li <?php if($url[0]=="index.php") { ?> class="active" <?php } ?>>
+
+					<a href="index.php">
+
+					<i class="icon-home"></i>
+
+					<span class="title">Welcome</span>
+
+					<?php if($url[0]=="index.php") { ?>
+
+					<span class="selected"></span>
+
+					<?php } ?>
+
+					</a>
+
+				</li>
+
+				<li <?php if($url[0]=="general_settings.php" or $url[0]=="change_password.php" or $url[0]=="mail_settings.php" or $url[0]=="sms_settings.php"  or $url[0]=="client_change_password.php") { ?> class="start active" <?php } ?>>
+
+					<a href="javascript:;">
+
+					<i class="icon-cogs"></i>
+
+					<span class="title">Settings</span>
+
+					<span class="arrow"></span>
+
+					<span <?php if($url[0]=="general_settings.php" or $url[0]=="change_password.php" or $url[0]=="sms_settings.php" or $url[0]=="mail_settings.php" or $url[0]=="client_change_password.php") { ?> class="selected" <?php } ?>></span>
+
+					</a>
+
+					<ul class="sub-menu">
+
+
+
+						<?php if($_SESSION['admin_logged_id']=="1") { ?>
+
+						<li	<?php if($url[0]=="general_settings.php") { ?> class="start active" <?php } ?>>
+
+							<a href="general_settings.php">
+
+							General Settings</a>
+
+						</li>
+
+						<li <?php if($url[0]=="change_password.php") { ?> class="start active" <?php } ?>>
+
+							<a href="change_password.php">
+
+							Change Password</a>
+
+						</li>
+
+						<li	<?php if($url[0]=="mail_settings.php") { ?> class="start active" <?php } ?>>
+
+							<a href="mail_settings.php">
+
+							Email Settings</a>
+
+						</li>
+
+						<li	<?php if($url[0]=="sms_settings.php") { ?> class="start active" <?php } ?>>
+
+							<a href="sms_settings.php">
+
+							SMS Settings</a>
+
+						</li>
+
+						<?php } ?>
+
+
+
+						<?php if($_SESSION['admin_logged_id']!="1") { ?>
+
+
+
+						<li <?php if($url[0]=="client_change_password.php") { ?> class="start active" <?php } ?>>
+
+							<a href="client_change_password.php">
+
+							Change Password</a>
+
+						</li>
+
+
+
+						<?php } ?>
+
+
+
+					</ul>
+
+				</li>
+
+
+
+				<?php if($_SESSION['admin_logged_id']=="1") {
+
+
+
+				$cms=explode('?',$url[0]); ?>
+
+
+
+				<li <?php if($cms[0]=='cms.php') { ?> class="start active" <?php } ?>>
+
+					<a href="javascript:;">
+
+					<i class="icon-book"></i>
+
+					<span class="title">CMS Management</span>
+
+					<span class="arrow "></span>
+
+					</a>
+
+					<ul class="sub-menu">
+
+						<li <?php if($cms[0]=="cms.php") { ?> class="active" <?php } ?> >
+
+							<a href="cms.php?page=payment_cancel">
+
+							CMS</a>
+
+						</li>
+
+
+
+					</ul>
+
+				</li>
+
+
+
+
+
+				<!--<li <?php if($url[0]=="blog.php" || $url[0]=="blog_edit.php" ) { ?> class="start active" <?php } ?>>
+
+					<a href="javascript:;">
+
+					<i class="icon-book"></i>
+
+					<span class="title">Blog Management</span>
+
+					<span class="arrow "></span>
+
+					</a>
+
+					<ul class="sub-menu">
+
+						<li <?php if($url[0]=="blog.php") { ?> class="active" <?php } ?> >
+
+							<a href="blog.php">
+
+							Blog</a>
+
+						</li>
+
+
+
+					</ul>
+
+				</li>-->
+
+
+
+				<li <?php if($url[0]=="client_list.php" || $url[0]=="client_edit.php" || $url[0]=="links.php") { ?> class="start active" <?php } ?>>
+
+					<a href="javascript:;">
+
+					<i class="icon-book"></i>
+
+					<span class="title">Client Management</span>
+
+					<span class="arrow "></span>
+
+					</a>
+
+					<ul class="sub-menu">
+
+						<li <?php if($url[0]=="client_list.php" || $url[0]=="client_edit.php" || $url[0]=="links.php" ) { ?> class="active" <?php } ?> >
+
+							<a href="client_list.php">
+
+							Clients List</a>
+
+						</li>
+
+
+
+					</ul>
+
+				</li>
+
+				<?php } ?>
+
+
+
+				<li <?php if($url[0]=="profile_list.php" || $url[0]=="profile_edit.php" ) { ?> class="start active" <?php } ?>>
+
+					<a href="javascript:;">
+
+					<i class="icon-book"></i>
+
+					<span class="title">User Management</span>
+
+					<span class="arrow "></span>
+
+					</a>
+
+					<ul class="sub-menu">
+
+						<li <?php if($url[0]=="profile_list.php" || $url[0]=="profile_edit.php") { ?> class="active" <?php } ?> >
+
+							<a href="profile_list.php">
+
+							Profile List</a>
+
+						</li>
+
+
+					</ul>
+
+				</li>
+
+
+
+
+				<li <?php if($url[0]=="list_test.php" || $url[0]=="generate_link.php" || $url[0]=="price.php" || $url[0]=="client_generate_link.php" || $url[0]=="ins_list_test.php" || $url[0]=="ins_generate_link.php" || $url[0]=="ins_client_generate_link.php"  || $url[0]=="client_create_user.php"  || $url[0]=="ins_client_create_user.php") { ?> class="start active" <?php } ?>>
+
+					<a href="javascript:;">
+
+					<i class="icon-book"></i>
+
+					<span class="title">Test Management</span>
+
+					<span class="arrow "></span>
+
+					</a>
+
+					<?php if($_SESSION['admin_logged_id']=="1") { ?>
+
+					<ul class="sub-menu">
+
+						<li <?php if($url[0]=="list_test.php") { ?> class="active" <?php } ?> >
+
+							<a href="list_test.php">
+
+							 Test List</a>
+
+						</li>
+
+						<li <?php if($url[0]=="generate_link.php") { ?> class="active" <?php } ?> >
+
+							<a href="generate_link.php">
+
+							Generate Link Single user</a>
+
+						</li>
+
+
+							<li <?php if($url[0]=="client_create_user.php") { ?> class="active" <?php } ?> >
+
+							<a href="client_create_user.php">
+
+							Create Users</a>
+
+						</li>
+
+
+
+
+						<li <?php if($url[0]=="client_generate_link.php") { ?> class="active" <?php } ?> >
+
+							<a href="client_generate_link.php">
+
+							Generate Link</a>
+
+						</li>
+
+						<li <?php if($url[0]=="discount_code.php") { ?> class="active" <?php } ?> >
+
+							<a href="discount_code.php">
+
+							Discount Code</a>
+
+						</li>
+
+						</ul>
+
+					<?php } ?>
+
+					<?php if($_SESSION['admin_logged_id']!="1") { ?>
+
+					<ul class="sub-menu">
+
+						<li <?php if($url[0]=="ins_list_test.php") { ?> class="active" <?php } ?> >
+
+							<a href="ins_list_test.php">
+
+							 Test List</a>
+
+						</li>
+
+						<!--<li <?php if($url[0]=="ins_generate_link.php") { ?> class="active" <?php } ?> >
+
+							<a href="ins_generate_link.php">
+
+							Generate Link Single user</a>
+
+						</li>-->
+
+							<li <?php if($url[0]=="client_create_user.php") { ?> class="active" <?php } ?> >
+
+							<a href="client_create_user.php">
+
+							Create Users</a>
+
+						</li>
+
+
+
+
+						<li <?php if($url[0]=="ins_client_generate_link.php") { ?> class="active" <?php } ?> >
+
+							<a href="ins_client_generate_link.php">
+
+							Generate Link</a>
+
+						</li>
+
+						<li <?php if($url[0]=="discount_code.php") { ?> class="active" <?php } ?> >
+
+							<a href="discount_code.php">
+
+							Discount Code</a>
+
+						</li>
+
+
+						</ul>
+
+						<?php } ?>
+
+				</li>
+
+
+
+				<?php if($_SESSION['admin_logged_id']=="1") { ?>
+
+
+				<li <?php if($url[0]=="payment_list.php" ) { ?> class="start active" <?php } ?>>
+
+					<a href="javascript:;">
+
+					<i class="icon-book"></i>
+
+					<span class="title">Payment Management</span>
+
+					<span class="arrow "></span>
+
+					</a>
+
+					<ul class="sub-menu">
+
+						<li <?php if($url[0]=="payment_list.php") { ?> class="active" <?php } ?> >
+
+							<a href="payment_list.php">
+
+							Payment</a>
+
+						</li>
+
+					</ul>
+
+				</li>
+
+
+
+				<li <?php if($url[0]=="report_list.php" || $url[0]=="report.php" || $url[0]=="cms_report.php") { ?> class="start active" <?php } ?>>
+
+					<a href="javascript:;">
+
+					<i class="icon-book"></i>
+
+					<span class="title">Report Management</span>
+
+					<span class="arrow "></span>
+
+					</a>
+
+					<ul class="sub-menu">
+
+						<li <?php if($url[0]=="report_list_psyco.php" || $url[0]=="report.php") { ?> class="active" <?php } ?> >
+
+							<a href="report_list_psyco.php">
+
+							Psychometric Report</a>
+
+						</li>
+
+						<li <?php if($url[0]=="report_list.php" || $url[0]=="report.php") { ?> class="active" <?php } ?> >
+
+							<a href="report_list.php">
+
+							Report</a>
+
+						</li>
+
+						<li <?php if($url[0]=="cms_report.php") { ?> class="active" <?php } ?> >
+
+							<a href="cms_report.php?page=acquired_personality">
+
+							Report Content</a>
+
+						</li>
+
+					</ul>
+
+				</li>
+
+
+
+				<?php } ?>
+
+
+
+				<?php if($_SESSION['admin_logged_id']!="1") { ?>
+
+
+
+				<li <?php if($url[0]=="ins_report_list_psyco.php" || $url[0]=="ins_report_list.php" ) { ?> class="start active" <?php } ?>>
+
+					<a href="javascript:;">
+
+					<i class="icon-book"></i>
+
+					<span class="title">Report Management</span>
+
+					<span class="arrow "></span>
+
+					</a>
+
+					<ul class="sub-menu">
+
+						<li <?php if($url[0]=="ins_report_list_psyco.php") { ?> class="active" <?php } ?> >
+
+							<a href="ins_report_list_psyco.php">
+
+							Psychometric Report</a>
+
+						</li>
+
+
+
+						<li <?php if($url[0]=="ins_report_list.php") { ?> class="active" <?php } ?> >
+
+							<a href="ins_report_list.php">
+
+							Report</a>
+
+						</li>
+
+
+
+					</ul>
+
+				</li>
+
+
+
+				<?php } ?>
+
+
+
+
+
+				<li>
+
+					<a href="logout.php">
+
+					<i class="icon-key"></i>
+
+					<span class="title">Logout</span>
+
+					</a>
+
+				</li>
+
+            </ul>
+
+
+
+		</div>
+
+		<!-- END SIDEBAR -->

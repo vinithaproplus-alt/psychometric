@@ -1,0 +1,180 @@
+<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							Send Links
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								Send Links
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form id="linkform" name="linkform" action="links.php" method="post" class="form-horizontal">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										<?php if ($_GET[id]!='') { ?>
+										New News Letter Group Details Updated Successfully!
+										<?php } else { ?>
+										New News Letter Group Details Added Successfully!
+										<?php } ?>
+									</div>
+									<div id="category_exists"  class="alert alert-error1 hide">
+										<button class="close" data-dismiss="alert"></button>
+										News Letter Group Already Exists.
+									</div>
+
+
+
+
+
+									
+									
+<?php
+$curl = curl_init();
+curl_setopt_array($curl, array(
+ CURLOPT_URL => "http://api.onlinepsychometrictest.com/test_list",
+ CURLOPT_RETURNTRANSFER => true,
+ CURLOPT_ENCODING => "",
+ CURLOPT_MAXREDIRS => 10,
+ CURLOPT_TIMEOUT => 30,
+ CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+ CURLOPT_CUSTOMREQUEST => "POST",
+ CURLOPT_POSTFIELDS =>
+"secretCode=107b4d42ab435980e40d22bdd1e175a1",
+ CURLOPT_HTTPHEADER => array(
+ "cache-control: no-cache",
+ "content-type: application/x-www-form-urlencoded",
+ "postman-token: 6685a8ee-c678-4609-c478-4ed40d25d996"
+ ),
+));
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+
+$api_data = json_decode($response,true);
+
+$api_link_restrict_count = main::api_link_restrict_count(count($api_data['message']));
+$link_restrict_count = main::link_restrict_count(count($data_test_list),count($api_data['message']));
+
+
+for($i=0;$i<count($api_data['message']);$i++){
+
+       
+        ?>	
+
+                                       <div class="control-group">
+										<label class="control-label"><?=$api_data['message'][$i]['test_name'];?></label>
+										<div class="controls">
+											<input class="span6 m-wrap" type="type" name="api_link[]" id="api_link" required="" onkeypress="return isNumberKey(event)" value="<?=$api_link_restrict_count[$i]['no_of_links']?>">
+											<input class="span6 m-wrap" type="hidden" name="api_test_code[]" id="api_test_code" value="<?=$api_data['message'][$i]['test_code']?>">
+										</div>
+									</div>
+										
+							
+							<?php $k++; } 
+							for($j=0;$j<count($data_test_list);$j++){
+							//foreach ($data_test_list as $key1 => $item1) { 
+							?>
+
+                               <div class="control-group">
+										<label class="control-label"><?=$data_test_list[$j]['test_name'];?><span class="required">*</span></label>
+										<div class="controls">
+										<input type="text" class="span6 m-wrap" name="link[]" id="link" required="" onkeypress="return isNumberKey(event)" value="<?=$link_restrict_count[$j]['no_of_links']?>">
+										<input class="span6 m-wrap" type="hidden" name="test_code[]" id="test_code" value="<?=$data_test_list[$j]['test_code']?>">
+										</div>
+									</div>
+
+							
+
+								<?php $k++; } ?>
+
+
+
+									<div id="result" ></div>
+									
+									
+
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Submit</button>
+										<input type="hidden" name="id" id="id" value="<?php echo $_GET['id']; ?>">
+										<input type="hidden" name="type" value="add" />
+									    <input type="hidden" name="cid" id="cid" value="<?php echo $_GET['cid']; ?>">
+										<button type="button" onClick="window.location='client_list.php'" class="btn">Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+<script>
+
+	function isNumberKey(evt) {
+    var charCode = (evt.which) ? evt.which : event.keyCode;
+    if ((charCode < 48 || charCode > 57))
+        return false;
+
+    return true;
+}
+
+	$(document).ready(function () {
+    $("#ckbCheckAll").click(function () {
+        $(".checkBoxClass").prop('checked', $(this).prop('checked'));
+    });
+});	
+</script>
+
+
+
+
+<script>
+highlight_time_out();
+</script>
+<style>
+.error_alert
+{
+	width:95%;
+	background-color:#F2DEDE;
+	border-color:#EED3D7;
+	color:#B94A48;
+	padding:8px 35px 8px 14px;
+	margin-bottom:20px;
+}
+</style>

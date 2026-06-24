@@ -1,0 +1,244 @@
+<?php
+$curl = curl_init();
+curl_setopt_array($curl, array(
+ CURLOPT_URL => "http://api.onlinepsychometrictest.com/test_list",
+ CURLOPT_RETURNTRANSFER => true,
+ CURLOPT_ENCODING => "",
+ CURLOPT_MAXREDIRS => 10,
+ CURLOPT_TIMEOUT => 30,
+ CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+ CURLOPT_CUSTOMREQUEST => "POST",
+ CURLOPT_POSTFIELDS =>
+"secretCode=107b4d42ab435980e40d22bdd1e175a1",
+ CURLOPT_HTTPHEADER => array(
+ "cache-control: no-cache",
+ "content-type: application/x-www-form-urlencoded",
+ "postman-token: 6685a8ee-c678-4609-c478-4ed40d25d996"
+ ),
+));
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+
+$api_data = json_decode($response,true);
+?>
+
+
+<!-- BEGIN PAGE -->  
+		<div class="page-content">
+			<!-- BEGIN PAGE CONTAINER-->
+			<div class="container-fluid">
+				<!-- BEGIN PAGE HEADER-->   
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN STYLE CUSTOMIZER -->
+						<?php include("includes/theme.php"); ?>
+						<!-- END BEGIN STYLE CUSTOMIZER -->  
+						<!-- BEGIN PAGE TITLE & BREADCRUMB-->
+						<h3 class="page-title">
+							Generate Links
+						</h3>
+						<ul class="breadcrumb">
+							<li>
+								<i class="icon-home"></i>
+								<a href="index.php">Home</a> 
+								<i class="icon-angle-right"></i>
+							</li>
+							<li>
+								Send Links
+							</li>
+						</ul>
+						<!-- END PAGE TITLE & BREADCRUMB-->
+					</div>
+				</div>
+
+				<?php if ($_GET[msg]=='success') { ?>
+				<div class="alert alert-success">
+										<button class="close" data-dismiss="alert"></button>
+										Test link send to your mail successfully.
+									</div>
+				<?php } ?>
+
+
+				<!-- END PAGE HEADER-->
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row-fluid">
+					<div class="span12">
+						<!-- BEGIN VALIDATION STATES-->
+						<div class="portlet box">
+							<div class="portlet-body form">
+								<!-- BEGIN FORM-->
+								<form id="linkform" name="linkform" action="ins_client_generate_link.php" method="post" class="form-horizontal">
+									<div class="alert alert-error hide">
+										<button class="close" data-dismiss="alert"></button>
+										You have some form errors. Please check below.
+									</div>
+									<div class="alert alert-success hide">
+										<button class="close" data-dismiss="alert"></button>
+										<?php if ($_GET[id]!='') { ?>
+										New News Letter Group Details Updated Successfully!
+										<?php } else { ?>
+										New News Letter Group Details Added Successfully!
+										<?php } ?>
+									</div>
+									<div id="category_exists"  class="alert alert-error1 hide">
+										<button class="close" data-dismiss="alert"></button>
+										News Letter Group Already Exists.
+									</div>
+
+
+
+									<div class="control-group">
+										<label class="control-label"> Select Group:  <span class="required">*</span></label>
+										<div class="controls">
+											<select name="user_group" id="user_group" class="span6 m-wrap" required="" onchange="generate_link()">
+												<option value="">Select Group</option>
+
+												<?php
+
+												$user_group=main::user_group();
+												//print_r($user_group);
+								foreach ($user_group as $key => $item) { ?>
+												<option value="<?=$item['group_id'];?>"><?php echo $item['group_id'];?></option>
+												<?php } ?>
+											</select>
+
+										</div>
+									</div>
+
+
+
+									
+									
+									<div class="control-group">
+										<label class="control-label"> Select Test:  <span class="required">*</span></label>
+										<div class="controls">
+											<select name="test_code" id="test_code" class="span6 m-wrap" required="" onchange="generate_link()">
+												<option value="">Select test</option>
+
+												<?php
+								                for($i=0;$i<count($api_data['message']);$i++){ ?>
+												<option value="<?=$api_data['message'][$i]['test_code'];?>"><?php echo $api_data['message'][$i]['test_name'];?></option>
+												<?php } ?>
+
+												<?php
+
+								                for($i=0;$i<count($test_list);$i++){ ?>
+												<option value="<?=$test_list[$i]['test_code'];?>"><?php echo $test_list[$i]['test_code'];?></option>
+												<?php } ?>
+											</select>
+
+
+											<!--<button type="button" class="btn green" onclick="generate_link()"><i class="icon-ok"></i>Generate</button>-->
+										
+										</div>
+									</div>									
+
+									<div id="result" ></div>
+
+
+									<div class="control-group">
+									
+										<div class="controls">
+											<textarea required="" class="span6 m-wrap" type="type" rows="10"  name="final_test_code" id="final_test_code"></textarea>
+										</div>
+									</div>
+
+
+
+									
+
+									<div class="form-actions">
+										<button type="submit" class="btn green"><i class="icon-ok"></i>Submit</button>
+										<input type="hidden" name="type" value="sent_mail" />
+										<input readonly type="hidden" class="span6 m-wrap" name="final_invite_code" id="final_invite_code">
+										<button type="button" onClick="window.location='<?=str_replace('_edit','_list',$url)?>'" class="btn">Back</button>
+									</div>
+								</form>
+								<!-- END FORM-->
+							</div>
+						</div>
+						<!-- END VALIDATION STATES-->
+					</div>
+				</div>
+				
+				<!-- END PAGE CONTENT-->         
+			</div>
+			<!-- END PAGE CONTAINER-->
+		</div>
+		<!-- END PAGE -->  
+	</div>
+	<!-- END CONTAINER -->
+<script type="text/javascript">
+
+	function check_links_count(testcode) {
+		$.ajax({
+            type: "POST",
+            url: '../client_bulk_link_generate.php',
+            data: 'testcode='+testcode+'&usergroup='+usergroup,
+            beforeSend: function(){
+    // Show image container
+     $('#result').html('<img src="images/loading.gif" width="50">');
+   },
+            success: function(response)
+            {
+
+            	//alert(response);            	
+            	$( "#result" ).html ( "<br><p style='color:green;text-align:center'>Test link generated!</p>" ); 
+                
+           }
+       });
+	}
+
+	function generate_link() {
+
+		if(document.getElementById('user_group').value=="") {
+		alert('Please select user.');	
+		} else if(document.getElementById('test_code').value=="") {
+			alert('Please select test.');
+		} else if(document.getElementById('test_code').value=="" && document.getElementById('user_group').value=="") {
+			alert('Please select test and user group.');
+		} else { 
+
+		var testcode=document.getElementById('test_code').value;
+		var usergroup=document.getElementById('user_group').value;
+		
+		 $.ajax({
+            type: "POST",
+            url: '../client_bulk_link_generate.php',
+            data: 'testcode='+testcode+'&usergroup='+usergroup,
+            beforeSend: function(){
+    // Show image container
+    $('#result').html('<img src="images/loading.gif" width="50">');
+   },
+            success: function(response)
+            {
+
+            	//alert(response);
+
+            	var res=response.split("linkcount"); 
+
+            	var obj = JSON.parse(res[1]);
+
+            	document.getElementById('final_test_code').value=obj;
+    
+            	$( "#result" ).html ( "<br><p class='error_alert' style='color:green;text-align:left;font-size:15px;'>You can generate "+res[0]+" number of links for selected test. So test links will be generated for first "+res[0]+" users in your Excel sheet.</p>" ); 
+                
+           }
+       });
+		}
+
+
+	}
+</script>
+<style>
+.error_alert
+{
+	width:95%;
+	background-color:#F2DEDE;
+	border-color:#EED3D7;
+	color:#B94A48;
+	padding:8px 35px 8px 14px;
+	margin-bottom:20px;
+}
+</style>
